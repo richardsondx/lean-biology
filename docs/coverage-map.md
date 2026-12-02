@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-biology.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 9. Other Lean work covers 4. Neither covers (the gap) 37. Total 50.
+Counts: Science in Lean covers 13. Other Lean work covers 4. Neither covers (the gap) 33. Total 50.
 
 ## Molecules of life (7)
 
@@ -27,15 +27,15 @@ Counts: Science in Lean covers 9. Other Lean work covers 4. Neither covers (the 
 | 11 | Translation is not injective | Other Lean work covers | Jones and Josephson, Reasoning about the Genetic Code in Lean, arXiv 2610.36343, ATOMS Lab source, checked 2 Dec 2026 |
 | 12 | Point mutation keeps sequence length | Other Lean work covers | Jones and Josephson, Reasoning about the Genetic Code in Lean, arXiv 2610.36343, ATOMS Lab source, checked 2 Dec 2026 |
 | 13 | Codon count from bases | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave2, codonCount, leftoverBases, basesForCodons, possibleCodons, possibleCodons_eq, codonCount_basesForCodons, leftoverBases_basesForCodons, codonCount_nine, codonCount_ten, leftoverBases_ten, basesForCodons_add, codonCount_add_basesForCodons |
-| 14 | Reading frame shift effect | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 15 | Stop codon termination | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 14 | Reading frame shift effect | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave3, readingFrame, shiftedFrame, readingFrame_lt_three, shiftedFrame_by_three, shiftedFrame_period, shiftedFrame_by_one_ne, shiftedFrame_by_two_ne |
+| 15 | Stop codon termination | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave3, CodonKind, isStop, terminates, stopCodonCount, senseCodonCount, isStop_stopUAA, isStop_stopUAG, isStop_stopUGA, isStop_sense, stop_plus_sense_eq_total |
 
 ## Cells and membranes (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 16 | Membrane transport direction | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 17 | Osmosis water flow sign | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 16 | Membrane transport direction | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave3, TransportDirection, transportDirection, transportDirection_in, transportDirection_out, transportDirection_equal, transportDirection_swap_in_out |
+| 17 | Osmosis water flow sign | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave3, WaterFlow, osmosisFlow, osmosisSign, osmosisFlow_in, osmosisFlow_out, osmosisFlow_equal, osmosisSign_pos, osmosisSign_zero, osmosisSign_neg |
 | 18 | Cell cycle phase order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 19 | Mitosis chromosome count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 20 | Meiosis halving count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
