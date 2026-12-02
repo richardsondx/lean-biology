@@ -1,0 +1,95 @@
+# Coverage map data: Biology
+
+Date: 2 Dec 2026.
+Repo: richardsondx/lean-biology.
+Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
+Counts: Science in Lean covers 1. Other Lean work covers 4. Neither covers (the gap) 45. Total 50.
+
+## Molecules of life (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 1 | Amino acid count in a chain | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 2 | Peptide bond formation count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 3 | Lipid bilayer leaflet count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 4 | Carbohydrate ring forms | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 5 | Enzyme active site binding | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 6 | Michaelis-Menten rate form | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 7 | ATP yield bookkeeping per glucose | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Genetic code and central dogma (8)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 8 | DNA base complement rule | Science in Lean covers | richardsondx/lean-biology, Floor.lean landed file, complement function, complement twice is the identity, proved for all bases |
+| 9 | Genetic code redundancy | Other Lean work covers | Jones and Josephson, Reasoning about the Genetic Code in Lean, arXiv 2610.36343, ATOMS Lab source, checked 2 Dec 2026 |
+| 10 | Transcription is injective | Other Lean work covers | Jones and Josephson, Reasoning about the Genetic Code in Lean, arXiv 2610.36343, ATOMS Lab source, checked 2 Dec 2026 |
+| 11 | Translation is not injective | Other Lean work covers | Jones and Josephson, Reasoning about the Genetic Code in Lean, arXiv 2610.36343, ATOMS Lab source, checked 2 Dec 2026 |
+| 12 | Point mutation keeps sequence length | Other Lean work covers | Jones and Josephson, Reasoning about the Genetic Code in Lean, arXiv 2610.36343, ATOMS Lab source, checked 2 Dec 2026 |
+| 13 | Codon count from bases | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 14 | Reading frame shift effect | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 15 | Stop codon termination | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Cells and membranes (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 16 | Membrane transport direction | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 17 | Osmosis water flow sign | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 18 | Cell cycle phase order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 19 | Mitosis chromosome count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 20 | Meiosis halving count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 21 | Organelle compartment count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 22 | Signal cascade amplification | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Genetics and inheritance (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 23 | Mendel monohybrid ratio | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 24 | Dihybrid cross ratio | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 25 | Linked genes and recombination | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 26 | Hardy-Weinberg frequencies | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 27 | Pedigree risk count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 28 | Sex-linked inheritance pattern | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 29 | Polygenic trait bins | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Evolution and phylogeny (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 30 | Selection changes allele share | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 31 | Genetic drift in small populations | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 32 | Mutation-selection balance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 33 | Phylogenetic tree parsimony | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 34 | Molecular clock distance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 35 | Speciation by isolation | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 36 | Fitness landscape peaks | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Microbes and immunity (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 37 | Bacterial growth doubling | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 38 | Virus replication cycle order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 39 | Antibody and antigen binding count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 40 | Immune memory response speed | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 41 | Antibiotic resistance spread | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 42 | Phage lysis timing | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 43 | Biofilm growth layers | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Systems and networks (7)
+
+| # | Problem | Status | Source or rule |
+|---|---|---|---|
+| 44 | Gene network motif count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 45 | Metabolic pathway flux balance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 46 | Feedback loop sign product | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 47 | Repressilator oscillation | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 48 | Metabolic rate scaling | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 49 | Development pattern gradient | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 50 | Cell differentiation tree | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+
+## Counting rule
+
+Rule: ours means a landed Science in Lean library states the bench task or a recorded schema form of that bench task's class. Other Lean means a named Lean project outside Science in Lean holds a library start for that bench domain. Neither means the rest. Each problem sits in exactly one set. Source: the bench is defined by Science in Lean for this field, from COVERAGE-BIOLOGY.md and standard textbook structure, 2 Dec 2026. There is no OpenRSI bench for this field, and no external bench is implied.

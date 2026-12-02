@@ -16,6 +16,19 @@ Biology in Lean: checked definitions for sequences, the genetic code, inheritanc
 | **ADJACENT** · [Physics in Lean](https://github.com/richardsondx/physics-in-lean) → · [Physlib](https://github.com/leanprover-community/physlib) → · [CSLib](https://github.com/leanprover/cslib) → · [lean-ecology](https://github.com/richardsondx/lean-ecology) → · [lean-medicine](https://github.com/richardsondx/lean-medicine) → |
 | Physics in Lean, Physlib, and CSLib cover physics and computer science. Ecology and medicine build on biology. This library is separate from all of them. It builds the checked layer for sequences, the genetic code, inheritance, and evolution. |
 
+## Coverage
+
+Biology in Lean libraries: 1. This repo is the first library for this field in this program.
+
+The chart sorts the 50 bench problems for biology, in 7 subfields. Each problem sits in exactly one set.
+
+- Biology in Lean covers: 1 problem.
+- Other Lean work covers: 4 problems.
+- Neither covers (the gap): 45 problems.
+
+![Coverage chart: Biology in Lean, other Lean work, and the gap](docs/coverage-chart.png)
+
+Rule: ours means a landed library in this repo states the bench task or a recorded form of that task's class. The bench is ours: no external bench exists for this field. Full list: docs/coverage-map.md.
 ## Part of Science in Lean
 
 This project is part of [Science in Lean](https://github.com/richardsondx/science-in-lean). Science in Lean builds the Lean libraries that the sciences need. Lean checks every definition in the program.
