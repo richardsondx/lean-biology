@@ -350,4 +350,199 @@ theorem codonCount_add_basesForCodons (n k : Nat) :
   simp only [codonCount, basesForCodons]
   omega
 
+/-! ## Reading frame shift effect (problem 14)
+
+A reading frame is fixed by the starting offset modulo 3, since
+codons are blocks of 3 bases. Shifting the start by 1 or 2 bases
+changes the frame and so changes every codon grouping, while
+shifting by 3 bases restores the original frame. There are exactly
+3 distinct reading frames.
+-/
+
+/-- The reading frame for a starting offset: the offset modulo 3. -/
+def readingFrame (offset : Nat) : Nat :=
+  offset % 3
+
+/-- The frame after shifting the start by `shift` bases. -/
+def shiftedFrame (offset shift : Nat) : Nat :=
+  (offset + shift) % 3
+
+theorem readingFrame_lt_three (offset : Nat) :
+    readingFrame offset < 3 := by
+  simp only [readingFrame]
+  omega
+
+theorem readingFrame_zero : readingFrame 0 = 0 := rfl
+
+theorem readingFrame_one : readingFrame 1 = 1 := rfl
+
+theorem readingFrame_two : readingFrame 2 = 2 := rfl
+
+theorem shiftedFrame_by_three (offset : Nat) :
+    shiftedFrame offset 3 = readingFrame offset := by
+  simp only [shiftedFrame, readingFrame]
+  omega
+
+theorem shiftedFrame_period (offset shift : Nat) :
+    shiftedFrame offset (shift + 3) = shiftedFrame offset shift := by
+  simp only [shiftedFrame]
+  omega
+
+theorem shiftedFrame_by_one_ne (offset : Nat) :
+    shiftedFrame offset 1 ≠ readingFrame offset := by
+  simp only [shiftedFrame, readingFrame]
+  omega
+
+theorem shiftedFrame_by_two_ne (offset : Nat) :
+    shiftedFrame offset 2 ≠ readingFrame offset := by
+  simp only [shiftedFrame, readingFrame]
+  omega
+
+/-! ## Stop codon termination (problem 15)
+
+Of the 64 codons, exactly 3 are stop codons (UAA, UAG, UGA) and the
+other 61 are sense codons. Translation terminates exactly at a stop
+codon: a stop codon ends the chain, a sense codon does not.
+-/
+
+inductive CodonKind where
+  | sense | stopUAA | stopUAG | stopUGA
+  deriving DecidableEq, Repr
+
+/-- Whether a codon kind is a stop codon. -/
+def isStop : CodonKind → Bool
+  | .sense => false
+  | .stopUAA => true
+  | .stopUAG => true
+  | .stopUGA => true
+
+/-- Translation terminates at a codon exactly when it is a stop. -/
+def terminates (c : CodonKind) : Bool :=
+  isStop c
+
+/-- The number of stop codons. -/
+def stopCodonCount : Nat := 3
+
+/-- The number of sense codons. -/
+def senseCodonCount : Nat := 61
+
+theorem isStop_stopUAA : isStop .stopUAA = true := rfl
+
+theorem isStop_stopUAG : isStop .stopUAG = true := rfl
+
+theorem isStop_stopUGA : isStop .stopUGA = true := rfl
+
+theorem isStop_sense : isStop .sense = false := rfl
+
+theorem terminates_iff_isStop (c : CodonKind) :
+    terminates c = isStop c := rfl
+
+theorem stop_plus_sense_eq_total :
+    stopCodonCount + senseCodonCount = 64 := rfl
+
+theorem senseCodonCount_eq :
+    senseCodonCount = 64 - stopCodonCount := rfl
+
+/-! ## Membrane transport direction (problem 16)
+
+Passive transport moves a substance down its concentration
+gradient: from the side with higher concentration to the side with
+lower concentration. So if the outside concentration is higher,
+net flow is into the cell, if the inside concentration is higher,
+net flow is out of the cell, and equal concentrations give no net
+flow.
+-/
+
+inductive TransportDirection where
+  | intoCell | outOfCell | noNetFlow
+  deriving DecidableEq, Repr
+
+/-- Net passive transport direction from inside and outside
+concentrations. -/
+def transportDirection (inside outside : Nat) : TransportDirection :=
+  if outside > inside then .intoCell
+  else if inside > outside then .outOfCell
+  else .noNetFlow
+
+theorem transportDirection_in (inside outside : Nat)
+    (h : outside > inside) :
+    transportDirection inside outside = .intoCell := by
+  simp [transportDirection, h]
+
+theorem transportDirection_out (inside outside : Nat)
+    (h : inside > outside) :
+    transportDirection inside outside = .outOfCell := by
+  have h1 : ¬ outside > inside := by omega
+  simp [transportDirection, h1, h]
+
+theorem transportDirection_equal (n : Nat) :
+    transportDirection n n = .noNetFlow := by
+  simp [transportDirection]
+
+theorem transportDirection_example_in :
+    transportDirection 2 5 = .intoCell := by decide
+
+theorem transportDirection_example_out :
+    transportDirection 5 2 = .outOfCell := by decide
+
+theorem transportDirection_swap_in_out (inside outside : Nat)
+    (h : outside > inside) :
+    transportDirection outside inside = .outOfCell :=
+  transportDirection_out outside inside h
+
+/-! ## Osmosis water flow sign (problem 17)
+
+In osmosis, water moves toward the side with the higher solute
+concentration. So water flows into a cell whose outside solution
+has higher solute, out of a cell whose inside has higher solute,
+and there is no net flow when the solute concentrations are equal.
+The signed flow indicator, outside solute minus inside solute as
+an integer, is positive exactly in the inflow case.
+-/
+
+inductive WaterFlow where
+  | towardInside | towardOutside | noFlow
+  deriving DecidableEq, Repr
+
+/-- Direction of osmotic water flow from inside and outside solute
+concentrations. -/
+def osmosisFlow (soluteInside soluteOutside : Nat) : WaterFlow :=
+  if soluteOutside > soluteInside then .towardInside
+  else if soluteInside > soluteOutside then .towardOutside
+  else .noFlow
+
+/-- Signed osmosis indicator: outside solute minus inside solute. -/
+def osmosisSign (soluteInside soluteOutside : Nat) : Int :=
+  (soluteOutside : Int) - (soluteInside : Int)
+
+theorem osmosisFlow_in (a b : Nat) (h : b > a) :
+    osmosisFlow a b = .towardInside := by
+  simp [osmosisFlow, h]
+
+theorem osmosisFlow_out (a b : Nat) (h : a > b) :
+    osmosisFlow a b = .towardOutside := by
+  have h1 : ¬ b > a := by omega
+  simp [osmosisFlow, h1, h]
+
+theorem osmosisFlow_equal (n : Nat) :
+    osmosisFlow n n = .noFlow := by
+  simp [osmosisFlow]
+
+theorem osmosisSign_pos (a b : Nat) (h : b > a) :
+    0 < osmosisSign a b := by
+  simp only [osmosisSign]
+  omega
+
+theorem osmosisSign_zero (n : Nat) :
+    osmosisSign n n = 0 := by
+  simp [osmosisSign]
+
+theorem osmosisSign_neg (a b : Nat) (h : a > b) :
+    osmosisSign a b < 0 := by
+  simp only [osmosisSign]
+  omega
+
+theorem osmosisFlow_example : osmosisFlow 1 4 = .towardInside := by
+  decide
+
 end Biology.Core
