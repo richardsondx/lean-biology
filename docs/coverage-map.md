@@ -3,16 +3,16 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-biology.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 1. Other Lean work covers 4. Neither covers (the gap) 45. Total 50.
+Counts: Science in Lean covers 5. Other Lean work covers 4. Neither covers (the gap) 41. Total 50.
 
 ## Molecules of life (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 1 | Amino acid count in a chain | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 2 | Peptide bond formation count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 3 | Lipid bilayer leaflet count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 4 | Carbohydrate ring forms | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 1 | Amino acid count in a chain | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02, AminoAcid, Chain, aminoAcidCount, aminoAcidCount_empty, aminoAcidCount_cons, aminoAcidCount_append, aminoAcidCount_three |
+| 2 | Peptide bond formation count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02, peptideBonds, waterReleased, peptideBonds_one, peptideBonds_two, peptideBonds_ten, peptideBonds_succ, waterReleased_eq_peptideBonds, peptideBonds_grows_by_one |
+| 3 | Lipid bilayer leaflet count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02, Leaflet, bilayerLeaflets, bilayer_leaflet_count, totalLeaflets, totalLeaflets_one, totalLeaflets_zero, totalLeaflets_three, totalLeaflets_succ, totalLeaflets_add |
+| 4 | Carbohydrate ring forms | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02, RingForm, ringCarbons, ringOxygens, ringSize, ringSize_pyranose, ringSize_furanose, ringSize_eq_carbons_plus_one, pyranose_larger_than_furanose |
 | 5 | Enzyme active site binding | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 6 | Michaelis-Menten rate form | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 7 | ATP yield bookkeeping per glucose | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
