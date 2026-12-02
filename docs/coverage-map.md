@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-biology.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 5. Other Lean work covers 4. Neither covers (the gap) 41. Total 50.
+Counts: Science in Lean covers 9. Other Lean work covers 4. Neither covers (the gap) 37. Total 50.
 
 ## Molecules of life (7)
 
@@ -13,9 +13,9 @@ Counts: Science in Lean covers 5. Other Lean work covers 4. Neither covers (the 
 | 2 | Peptide bond formation count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02, peptideBonds, waterReleased, peptideBonds_one, peptideBonds_two, peptideBonds_ten, peptideBonds_succ, waterReleased_eq_peptideBonds, peptideBonds_grows_by_one |
 | 3 | Lipid bilayer leaflet count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02, Leaflet, bilayerLeaflets, bilayer_leaflet_count, totalLeaflets, totalLeaflets_one, totalLeaflets_zero, totalLeaflets_three, totalLeaflets_succ, totalLeaflets_add |
 | 4 | Carbohydrate ring forms | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02, RingForm, ringCarbons, ringOxygens, ringSize, ringSize_pyranose, ringSize_furanose, ringSize_eq_carbons_plus_one, pyranose_larger_than_furanose |
-| 5 | Enzyme active site binding | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 6 | Michaelis-Menten rate form | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 7 | ATP yield bookkeeping per glucose | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 5 | Enzyme active site binding | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave2, SubstrateKind, binds, binds_same, binds_glucose_lactose, binds_iff_eq, boundSubstrates, boundSubstrates_le_sites, boundSubstrates_le_substrates, boundSubstrates_eq_substrates, boundSubstrates_saturated, boundSubstrates_three_sites, boundSubstrates_no_substrate |
+| 6 | Michaelis-Menten rate form | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave2, mmDenominator, mmNumerator, mmNumerator_zero_substrate, mmDenominator_zero_substrate, mmDenominator_mono, mmNumerator_mono, mmNumerator_double, mm_half_max, mmDenominator_pos |
+| 7 | ATP yield bookkeeping per glucose | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave2, atpGlycolysis, atpKrebs, atpOxidative, totalATP, totalATP_one, totalATP_zero, totalATP_eq, totalATP_two, totalATP_add, atpGlycolysis_le_total |
 
 ## Genetic code and central dogma (8)
 
@@ -26,7 +26,7 @@ Counts: Science in Lean covers 5. Other Lean work covers 4. Neither covers (the 
 | 10 | Transcription is injective | Other Lean work covers | Jones and Josephson, Reasoning about the Genetic Code in Lean, arXiv 2610.36343, ATOMS Lab source, checked 2 Dec 2026 |
 | 11 | Translation is not injective | Other Lean work covers | Jones and Josephson, Reasoning about the Genetic Code in Lean, arXiv 2610.36343, ATOMS Lab source, checked 2 Dec 2026 |
 | 12 | Point mutation keeps sequence length | Other Lean work covers | Jones and Josephson, Reasoning about the Genetic Code in Lean, arXiv 2610.36343, ATOMS Lab source, checked 2 Dec 2026 |
-| 13 | Codon count from bases | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 13 | Codon count from bases | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave2, codonCount, leftoverBases, basesForCodons, possibleCodons, possibleCodons_eq, codonCount_basesForCodons, leftoverBases_basesForCodons, codonCount_nine, codonCount_ten, leftoverBases_ten, basesForCodons_add, codonCount_add_basesForCodons |
 | 14 | Reading frame shift effect | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 15 | Stop codon termination | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 
