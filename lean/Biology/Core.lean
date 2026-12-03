@@ -545,4 +545,194 @@ theorem osmosisSign_neg (a b : Nat) (h : a > b) :
 theorem osmosisFlow_example : osmosisFlow 1 4 = .towardInside := by
   decide
 
+/-! ## Problem 18: Cell cycle phase order
+
+The cell cycle runs through four phases in a fixed order: G1, then
+S (DNA synthesis), then G2, then M (mitosis), and then back to G1
+in the next cycle. Each phase has an index in this order, from 0
+for G1 to 3 for M, and the next phase after M is G1 again, so
+applying the next phase step four times returns to the start.
+-/
+
+inductive CellPhase where
+  | g1 | s | g2 | m
+  deriving DecidableEq, Repr
+
+/-- The index of a phase in the cell cycle order. -/
+def phaseIndex : CellPhase → Nat
+  | .g1 => 0
+  | .s => 1
+  | .g2 => 2
+  | .m => 3
+
+/-- The next phase in the cell cycle. -/
+def nextPhase : CellPhase → CellPhase
+  | .g1 => .s
+  | .s => .g2
+  | .g2 => .m
+  | .m => .g1
+
+/-- The number of phases in the cell cycle. -/
+def phaseCount : Nat := 4
+
+theorem nextPhase_g1 : nextPhase .g1 = .s := rfl
+
+theorem nextPhase_s : nextPhase .s = .g2 := rfl
+
+theorem nextPhase_g2 : nextPhase .g2 = .m := rfl
+
+theorem nextPhase_m : nextPhase .m = .g1 := rfl
+
+theorem phaseIndex_order :
+    phaseIndex .g1 < phaseIndex .s ∧ phaseIndex .s < phaseIndex .g2 ∧
+    phaseIndex .g2 < phaseIndex .m := by
+  decide
+
+theorem nextPhase_index_mod (p : CellPhase) :
+    phaseIndex (nextPhase p) = (phaseIndex p + 1) % phaseCount := by
+  cases p <;> rfl
+
+theorem nextPhase_cycle_four (p : CellPhase) :
+    nextPhase (nextPhase (nextPhase (nextPhase p))) = p := by
+  cases p <;> rfl
+
+/-! ## Problem 19: Mitosis chromosome count
+
+Mitosis divides one parent cell into 2 daughter cells, and each
+daughter cell keeps the full chromosome count of the parent: a
+parent with `n` chromosomes gives 2 daughters with `n` chromosomes
+each, for `2 * n` chromosomes in total across the daughters. So
+mitosis preserves the chromosome count per cell, including the
+diploid count `2 * k` and the human count of 46.
+-/
+
+/-- The number of daughter cells produced by mitosis. -/
+def mitosisDaughters : Nat := 2
+
+/-- The chromosome count of each daughter cell after mitosis, for a
+parent with `n` chromosomes. -/
+def chromosomesPerDaughter (n : Nat) : Nat :=
+  n
+
+/-- The total chromosome count across all daughters after mitosis. -/
+def totalAfterMitosis (n : Nat) : Nat :=
+  mitosisDaughters * chromosomesPerDaughter n
+
+theorem mitosisDaughters_eq : mitosisDaughters = 2 := rfl
+
+theorem chromosomesPerDaughter_eq (n : Nat) :
+    chromosomesPerDaughter n = n := rfl
+
+theorem chromosomesPerDaughter_diploid (k : Nat) :
+    chromosomesPerDaughter (2 * k) = 2 * k := rfl
+
+theorem chromosomesPerDaughter_human : chromosomesPerDaughter 46 = 46 := rfl
+
+theorem totalAfterMitosis_eq (n : Nat) :
+    totalAfterMitosis n = 2 * n := by
+  simp [totalAfterMitosis, mitosisDaughters, chromosomesPerDaughter]
+
+theorem totalAfterMitosis_human : totalAfterMitosis 46 = 92 := rfl
+
+theorem totalAfterMitosis_add (a b : Nat) :
+    totalAfterMitosis (a + b) = totalAfterMitosis a + totalAfterMitosis b := by
+  simp [totalAfterMitosis_eq, Nat.mul_add]
+
+/-! ## Problem 20: Meiosis halving count
+
+Meiosis divides one parent cell into 4 daughter cells (gametes),
+and each gamete gets half the chromosome count of the parent: a
+diploid parent with `2 * k` chromosomes gives gametes with `k`
+chromosomes each. So the human diploid count 46 halves to the
+haploid count 23, and two gametes together restore the diploid
+count, which is what fertilisation does.
+-/
+
+/-- The number of daughter cells produced by meiosis. -/
+def meiosisDaughters : Nat := 4
+
+/-- The chromosome count of each gamete, for a parent with `n`
+chromosomes: half the parent count. -/
+def gameteChromosomes (n : Nat) : Nat :=
+  n / 2
+
+/-- The total chromosome count across all gametes from a parent
+with `n` chromosomes. -/
+def totalAfterMeiosis (n : Nat) : Nat :=
+  meiosisDaughters * gameteChromosomes n
+
+theorem meiosisDaughters_eq : meiosisDaughters = 4 := rfl
+
+theorem gameteChromosomes_diploid (k : Nat) :
+    gameteChromosomes (2 * k) = k := by
+  simp only [gameteChromosomes]
+  omega
+
+theorem gameteChromosomes_human : gameteChromosomes 46 = 23 := rfl
+
+theorem gameteChromosomes_zero : gameteChromosomes 0 = 0 := rfl
+
+theorem gamete_half_restores (k : Nat) :
+    2 * gameteChromosomes (2 * k) = 2 * k := by
+  rw [gameteChromosomes_diploid]
+
+theorem fertilisation_restores_diploid (k : Nat) :
+    gameteChromosomes (2 * k) + gameteChromosomes (2 * k) = 2 * k := by
+  rw [gameteChromosomes_diploid]
+  omega
+
+theorem totalAfterMeiosis_diploid (k : Nat) :
+    totalAfterMeiosis (2 * k) = 4 * k := by
+  simp [totalAfterMeiosis, meiosisDaughters, gameteChromosomes_diploid]
+
+/-! ## Problem 21: Organelle compartment count
+
+A cell's organelles are its compartments. In this recorded schema
+a typical animal cell has 6 organelle compartments: nucleus,
+mitochondrion, Golgi apparatus, endoplasmic reticulum, lysosome,
+and vacuole. A plant cell has all of those plus the chloroplast,
+so it has 7 compartments, exactly one more than the animal cell.
+-/
+
+inductive Organelle where
+  | nucleus | mitochondrion | golgi | endoplasmicReticulum
+  | lysosome | vacuole | chloroplast
+  deriving DecidableEq, Repr
+
+/-- The organelle compartments of a typical animal cell. -/
+def animalCellOrganelles : List Organelle :=
+  [.nucleus, .mitochondrion, .golgi, .endoplasmicReticulum, .lysosome, .vacuole]
+
+/-- The organelle compartments of a typical plant cell: the animal
+cell compartments plus the chloroplast. -/
+def plantCellOrganelles : List Organelle :=
+  .chloroplast :: animalCellOrganelles
+
+/-- The compartment count of a typical animal cell. -/
+def animalCompartmentCount : Nat :=
+  animalCellOrganelles.length
+
+/-- The compartment count of a typical plant cell. -/
+def plantCompartmentCount : Nat :=
+  plantCellOrganelles.length
+
+theorem animalCompartmentCount_eq : animalCompartmentCount = 6 := rfl
+
+theorem plantCompartmentCount_eq : plantCompartmentCount = 7 := rfl
+
+theorem plant_eq_animal_add_one :
+    plantCompartmentCount = animalCompartmentCount + 1 := rfl
+
+theorem animal_lt_plant :
+    animalCompartmentCount < plantCompartmentCount := by
+  decide
+
+theorem chloroplast_in_plant :
+    Organelle.chloroplast ∈ plantCellOrganelles := by
+  decide
+
+theorem nucleus_in_animal :
+    Organelle.nucleus ∈ animalCellOrganelles := by
+  decide
+
 end Biology.Core
