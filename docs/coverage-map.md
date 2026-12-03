@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-biology.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 13. Other Lean work covers 4. Neither covers (the gap) 33. Total 50.
+Counts: Science in Lean covers 17. Other Lean work covers 4. Neither covers (the gap) 29. Total 50.
 
 ## Molecules of life (7)
 
@@ -36,10 +36,10 @@ Counts: Science in Lean covers 13. Other Lean work covers 4. Neither covers (the
 |---|---|---|---|
 | 16 | Membrane transport direction | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave3, TransportDirection, transportDirection, transportDirection_in, transportDirection_out, transportDirection_equal, transportDirection_swap_in_out |
 | 17 | Osmosis water flow sign | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave3, WaterFlow, osmosisFlow, osmosisSign, osmosisFlow_in, osmosisFlow_out, osmosisFlow_equal, osmosisSign_pos, osmosisSign_zero, osmosisSign_neg |
-| 18 | Cell cycle phase order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 19 | Mitosis chromosome count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 20 | Meiosis halving count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 21 | Organelle compartment count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 18 | Cell cycle phase order | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave4, CellPhase, phaseIndex, nextPhase, phaseCount, nextPhase_g1, nextPhase_s, nextPhase_g2, nextPhase_m, phaseIndex_order, nextPhase_index_mod, nextPhase_cycle_four |
+| 19 | Mitosis chromosome count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave4, mitosisDaughters, chromosomesPerDaughter, totalAfterMitosis, mitosisDaughters_eq, chromosomesPerDaughter_eq, chromosomesPerDaughter_diploid, chromosomesPerDaughter_human, totalAfterMitosis_eq, totalAfterMitosis_human, totalAfterMitosis_add |
+| 20 | Meiosis halving count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave4, meiosisDaughters, gameteChromosomes, totalAfterMeiosis, meiosisDaughters_eq, gameteChromosomes_diploid, gameteChromosomes_human, gameteChromosomes_zero, gamete_half_restores, fertilisation_restores_diploid, totalAfterMeiosis_diploid |
+| 21 | Organelle compartment count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave4, Organelle, animalCellOrganelles, plantCellOrganelles, animalCompartmentCount, plantCompartmentCount, animalCompartmentCount_eq, plantCompartmentCount_eq, plant_eq_animal_add_one, animal_lt_plant, chloroplast_in_plant, nucleus_in_animal |
 | 22 | Signal cascade amplification | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 
 ## Genetics and inheritance (7)
