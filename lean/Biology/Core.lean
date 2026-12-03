@@ -981,4 +981,328 @@ theorem parentalFromTotal_recovers (parental recombinant : Nat) :
 
 theorem linkedTotal_example : linkedTotal 92 8 = 100 := rfl
 
+/-! ## Problem 26: Hardy-Weinberg frequencies
+
+With two alleles at frequencies recorded as counts `p` and `q` out
+of a common total, so the allele shares are `p` and `q` parts of
+`p + q`, the Hardy-Weinberg genotype frequencies are `p * p` for
+the homozygous dominant genotype, `2 * p * q` for the heterozygote,
+and `q * q` for the homozygous recessive genotype. The three
+genotype counts sum to `(p + q) * (p + q)`, the square of the allele
+total: genotype shares are the square of the allele shares. So at
+allele counts 3 and 1 the genotype counts are 9, 6, and 1 out of
+16, and at allele counts 70 and 30 they are 4900, 4200, and 900
+out of 10000.
+-/
+
+/-- Homozygous dominant genotype count at allele counts `p`, `q`. -/
+def hwAA (p q : Nat) : Nat :=
+  p * p
+
+/-- Heterozygote genotype count at allele counts `p`, `q`. -/
+def hwAa (p q : Nat) : Nat :=
+  2 * (p * q)
+
+/-- Homozygous recessive genotype count at allele counts `p`, `q`. -/
+def hwaa (p q : Nat) : Nat :=
+  q * q
+
+/-- Total genotype count: the sum of the three genotype counts. -/
+def hwGenotypeTotal (p q : Nat) : Nat :=
+  hwAA p q + hwAa p q + hwaa p q
+
+/-- The square of the allele total, `(p + q) * (p + q)`. -/
+def hwAlleleSquare (p q : Nat) : Nat :=
+  (p + q) * (p + q)
+
+theorem hw_genotype_sum_eq_allele_square (p q : Nat) :
+    hwGenotypeTotal p q = hwAlleleSquare p q := by
+  simp only [hwGenotypeTotal, hwAlleleSquare, hwAA, hwAa, hwaa,
+    Nat.add_mul, Nat.mul_add]
+  rw [Nat.mul_comm q p]
+  omega
+
+theorem hwAa_symm (p q : Nat) : hwAa p q = hwAa q p := by
+  simp only [hwAa]
+  rw [Nat.mul_comm p q]
+
+theorem hw_genotype_total_symm (p q : Nat) :
+    hwGenotypeTotal p q = hwGenotypeTotal q p := by
+  simp only [hw_genotype_sum_eq_allele_square, hwAlleleSquare]
+  rw [Nat.add_comm p q]
+
+theorem hw_counts_three_one :
+    hwAA 3 1 = 9 ∧ hwAa 3 1 = 6 ∧ hwaa 3 1 = 1 ∧
+    hwGenotypeTotal 3 1 = 16 := by
+  decide
+
+theorem hw_counts_seventy_thirty :
+    hwAA 70 30 = 4900 ∧ hwAa 70 30 = 4200 ∧ hwaa 70 30 = 900 ∧
+    hwGenotypeTotal 70 30 = 10000 := by
+  decide
+
+theorem hw_total_at_hundred (p q : Nat) (h : p + q = 100) :
+    hwGenotypeTotal p q = 10000 := by
+  rw [hw_genotype_sum_eq_allele_square]
+  simp [hwAlleleSquare, h]
+
+theorem hwAA_le_total (p q : Nat) :
+    hwAA p q ≤ hwGenotypeTotal p q := by
+  simp only [hwGenotypeTotal]
+  omega
+
+/-! ## Problem 27: Pedigree risk count
+
+A pedigree risk count gives the expected outcome counts for the
+children of a recorded cross. For two carrier parents (Aa by Aa)
+at an autosomal recessive locus, each group of 4 children holds
+1 affected child (aa), 2 carrier children (Aa), and 1 clear child
+(AA), so 3 of the 4 are unaffected and the affected risk is
+exactly one quarter of the children. For a carrier by affected
+cross (Aa by aa), each pair of children holds 1 affected and
+1 carrier. For an affected by clear cross (aa by AA), no child
+is affected and every child is a carrier.
+-/
+
+/-- Affected children of two carriers, in `groups` groups of 4. -/
+def pedigreeAffected (groups : Nat) : Nat :=
+  1 * groups
+
+/-- Carrier children of two carriers, in `groups` groups of 4. -/
+def pedigreeCarrier (groups : Nat) : Nat :=
+  2 * groups
+
+/-- Clear children of two carriers, in `groups` groups of 4. -/
+def pedigreeClear (groups : Nat) : Nat :=
+  1 * groups
+
+/-- Unaffected children of two carriers, in `groups` groups of 4:
+the carrier and clear children together. -/
+def pedigreeUnaffected (groups : Nat) : Nat :=
+  3 * groups
+
+/-- Total children in `groups` groups of 4. -/
+def pedigreeTotal (groups : Nat) : Nat :=
+  4 * groups
+
+/-- Affected children of a carrier by affected cross, in `pairs`
+pairs of children. -/
+def testCrossAffected (pairs : Nat) : Nat :=
+  1 * pairs
+
+/-- Carrier children of a carrier by affected cross, in `pairs`
+pairs of children. -/
+def testCrossCarrier (pairs : Nat) : Nat :=
+  1 * pairs
+
+/-- Affected children of an affected by clear cross, in `groups`
+groups of 4: none. -/
+def clearCrossAffected (_groups : Nat) : Nat :=
+  0
+
+/-- Carrier children of an affected by clear cross, in `groups`
+groups of 4: all of them. -/
+def clearCrossCarrier (groups : Nat) : Nat :=
+  4 * groups
+
+theorem pedigree_outcome_sum (groups : Nat) :
+    pedigreeAffected groups + pedigreeCarrier groups +
+      pedigreeClear groups = pedigreeTotal groups := by
+  simp only [pedigreeAffected, pedigreeCarrier, pedigreeClear,
+    pedigreeTotal]
+  omega
+
+theorem pedigree_unaffected_eq (groups : Nat) :
+    pedigreeUnaffected groups =
+      pedigreeCarrier groups + pedigreeClear groups := by
+  simp only [pedigreeUnaffected, pedigreeCarrier, pedigreeClear]
+  omega
+
+theorem pedigree_affected_quarter (groups : Nat) :
+    4 * pedigreeAffected groups = pedigreeTotal groups := by
+  simp only [pedigreeAffected, pedigreeTotal]
+  omega
+
+theorem pedigree_one_group_counts :
+    pedigreeAffected 1 = 1 ∧ pedigreeCarrier 1 = 2 ∧
+    pedigreeClear 1 = 1 ∧ pedigreeUnaffected 1 = 3 := by
+  decide
+
+theorem testCross_sum (pairs : Nat) :
+    testCrossAffected pairs + testCrossCarrier pairs = 2 * pairs := by
+  simp only [testCrossAffected, testCrossCarrier]
+  omega
+
+theorem testCross_affected_half (pairs : Nat) :
+    2 * testCrossAffected pairs =
+      testCrossAffected pairs + testCrossCarrier pairs := by
+  simp only [testCrossAffected, testCrossCarrier]
+  omega
+
+theorem clearCross_no_affected (groups : Nat) :
+    clearCrossAffected groups = 0 := rfl
+
+theorem clearCross_all_carriers (groups : Nat) :
+    clearCrossCarrier groups = pedigreeTotal groups := rfl
+
+/-! ## Problem 28: Sex-linked inheritance pattern
+
+For an X-linked recessive trait with a carrier mother and a normal
+father, each group of 4 children, 2 sons and 2 daughters on
+average, holds 1 affected son, 1 normal son, 1 carrier daughter,
+and 1 normal daughter. No daughter is affected, so all affected
+children are sons, half the sons are affected, and the affected
+share of all children is one quarter. For an affected father and
+a normal mother the pattern flips: every daughter is a carrier
+and no son is affected, since sons get their X from their mother.
+-/
+
+/-- Affected sons of a carrier mother, in `groups` groups of 4
+children. -/
+def sexLinkedAffectedSons (groups : Nat) : Nat :=
+  1 * groups
+
+/-- Normal sons of a carrier mother, in `groups` groups of 4. -/
+def sexLinkedNormalSons (groups : Nat) : Nat :=
+  1 * groups
+
+/-- Carrier daughters of a carrier mother, in `groups` groups
+of 4. -/
+def sexLinkedCarrierDaughters (groups : Nat) : Nat :=
+  1 * groups
+
+/-- Normal daughters of a carrier mother, in `groups` groups
+of 4. -/
+def sexLinkedNormalDaughters (groups : Nat) : Nat :=
+  1 * groups
+
+/-- Affected daughters of a carrier mother and a normal father,
+in `groups` groups of 4: none. -/
+def sexLinkedAffectedDaughters (_groups : Nat) : Nat :=
+  0
+
+/-- Total affected children in `groups` groups of 4. -/
+def sexLinkedAffectedTotal (groups : Nat) : Nat :=
+  1 * groups
+
+/-- Total children in `groups` groups of 4. -/
+def sexLinkedTotal (groups : Nat) : Nat :=
+  4 * groups
+
+/-- Carrier daughters of an affected father, in `pairs` pairs of
+daughters: all of them. -/
+def fatherCrossCarrierDaughters (pairs : Nat) : Nat :=
+  2 * pairs
+
+/-- Affected sons of an affected father and a normal mother, in
+`pairs` pairs of sons: none. -/
+def fatherCrossAffectedSons (_pairs : Nat) : Nat :=
+  0
+
+theorem sexLinked_outcome_sum (groups : Nat) :
+    sexLinkedAffectedSons groups + sexLinkedNormalSons groups +
+      sexLinkedCarrierDaughters groups +
+      sexLinkedNormalDaughters groups = sexLinkedTotal groups := by
+  simp only [sexLinkedAffectedSons, sexLinkedNormalSons,
+    sexLinkedCarrierDaughters, sexLinkedNormalDaughters,
+    sexLinkedTotal]
+  omega
+
+theorem sexLinked_affected_eq_sons (groups : Nat) :
+    sexLinkedAffectedTotal groups =
+      sexLinkedAffectedSons groups +
+        sexLinkedAffectedDaughters groups := by
+  simp only [sexLinkedAffectedTotal, sexLinkedAffectedSons,
+    sexLinkedAffectedDaughters]
+  omega
+
+theorem sexLinked_half_sons_affected (groups : Nat) :
+    2 * sexLinkedAffectedSons groups =
+      sexLinkedAffectedSons groups + sexLinkedNormalSons groups := by
+  simp only [sexLinkedAffectedSons, sexLinkedNormalSons]
+  omega
+
+theorem sexLinked_affected_quarter (groups : Nat) :
+    4 * sexLinkedAffectedTotal groups = sexLinkedTotal groups := by
+  simp only [sexLinkedAffectedTotal, sexLinkedTotal]
+  omega
+
+theorem sexLinked_one_group_counts :
+    sexLinkedAffectedSons 1 = 1 ∧ sexLinkedNormalSons 1 = 1 ∧
+    sexLinkedCarrierDaughters 1 = 1 ∧
+    sexLinkedNormalDaughters 1 = 1 ∧
+    sexLinkedAffectedDaughters 1 = 0 := by
+  decide
+
+theorem fatherCross_all_daughters_carriers (pairs : Nat) :
+    fatherCrossCarrierDaughters pairs = 2 * pairs := rfl
+
+theorem fatherCross_no_affected_sons (pairs : Nat) :
+    fatherCrossAffectedSons pairs = 0 := rfl
+
+/-! ## Problem 29: Polygenic trait bins
+
+A polygenic trait is set by `n` loci acting additively. Each locus
+contributes 0, 1, or 2 copies of the increasing allele, so the
+total increasing allele count runs from 0 to `2 * n`, and the
+trait falls into `2 * n + 1` bins, one per allele count. Adding a
+locus adds 2 bins. Each locus has 3 genotypes, so `n` loci have
+`3 ^ n` genotype combinations in total: 3 loci give 27 genotype
+combinations and 7 trait bins, the classic textbook case.
+-/
+
+/-- The number of trait bins for `n` additive loci: one bin per
+increasing allele count from 0 to `2 * n`. -/
+def polyBins (n : Nat) : Nat :=
+  2 * n + 1
+
+/-- The largest increasing allele count for `n` loci. -/
+def polyAlleleMax (n : Nat) : Nat :=
+  2 * n
+
+/-- The smallest increasing allele count: always 0. -/
+def polyAlleleMin : Nat :=
+  0
+
+/-- The number of genotype combinations for `n` loci: 3 genotypes
+per locus. -/
+def polyGenotypeCombos (n : Nat) : Nat :=
+  3 ^ n
+
+theorem polyBins_eq_max_add_one (n : Nat) :
+    polyBins n = polyAlleleMax n + 1 := rfl
+
+theorem polyBins_succ (n : Nat) :
+    polyBins (n + 1) = polyBins n + 2 := by
+  simp only [polyBins]
+  omega
+
+theorem polyBins_zero : polyBins 0 = 1 := rfl
+
+theorem polyBins_three : polyBins 3 = 7 := rfl
+
+theorem polyAlleleMax_three : polyAlleleMax 3 = 6 := rfl
+
+theorem polyAlleleMin_eq : polyAlleleMin = 0 := rfl
+
+theorem polyBins_pos (n : Nat) : 0 < polyBins n := by
+  simp only [polyBins]
+  omega
+
+theorem polyGenotypeCombos_zero : polyGenotypeCombos 0 = 1 := rfl
+
+theorem polyGenotypeCombos_succ (n : Nat) :
+    polyGenotypeCombos (n + 1) = 3 * polyGenotypeCombos n := by
+  simp only [polyGenotypeCombos]
+  rw [Nat.pow_succ, Nat.mul_comm]
+
+theorem polyGenotypeCombos_one : polyGenotypeCombos 1 = 3 := rfl
+
+theorem polyGenotypeCombos_three : polyGenotypeCombos 3 = 27 := rfl
+
+theorem poly_three_loci_case :
+    polyBins 3 = 7 ∧ polyGenotypeCombos 3 = 27 ∧
+    polyAlleleMax 3 = 6 := by
+  decide
+
 end Biology.Core

@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-biology.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 21. Other Lean work covers 4. Neither covers (the gap) 25. Total 50.
+Counts: Science in Lean covers 25. Other Lean work covers 4. Neither covers (the gap) 21. Total 50.
 
 ## Molecules of life (7)
 
@@ -49,10 +49,10 @@ Counts: Science in Lean covers 21. Other Lean work covers 4. Neither covers (the
 | 23 | Mendel monohybrid ratio | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave5, monoAA, monoAa, monoaa, monoDominant, monoRecessive, monoTotal, mono_genotype_sum, mono_phenotype_sum, mono_dominant_eq_aa_add_Aa, mono_recessive_eq_aa, mono_dominant_ratio, mono_one_group_dominant, mono_one_group_recessive, mono_one_group_total |
 | 24 | Dihybrid cross ratio | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave5, diBothDominant, diFirstDominant, diSecondDominant, diBothRecessive, diTotal, di_phenotype_sum, di_both_dominant_ratio, di_first_eq_second, di_one_group_counts, di_one_group_total, di_dominant_first_gene |
 | 25 | Linked genes and recombination | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave5, linkedTotal, parentalFromTotal, linkedTotal_eq, recombinant_le_total, parental_le_total, linked_complete_linkage, linked_free_recombination, linked_free_recombinant_half, parentalFromTotal_recovers, linkedTotal_example |
-| 26 | Hardy-Weinberg frequencies | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 27 | Pedigree risk count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 28 | Sex-linked inheritance pattern | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 29 | Polygenic trait bins | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 26 | Hardy-Weinberg frequencies | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave6, hwAA, hwAa, hwaa, hwGenotypeTotal, hwAlleleSquare, hw_genotype_sum_eq_allele_square, hwAa_symm, hw_genotype_total_symm, hw_counts_three_one, hw_counts_seventy_thirty, hw_total_at_hundred, hwAA_le_total |
+| 27 | Pedigree risk count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave6, pedigreeAffected, pedigreeCarrier, pedigreeClear, pedigreeUnaffected, pedigreeTotal, testCrossAffected, testCrossCarrier, clearCrossAffected, clearCrossCarrier, pedigree_outcome_sum, pedigree_unaffected_eq, pedigree_affected_quarter, pedigree_one_group_counts, testCross_sum, testCross_affected_half, clearCross_no_affected, clearCross_all_carriers |
+| 28 | Sex-linked inheritance pattern | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave6, sexLinkedAffectedSons, sexLinkedNormalSons, sexLinkedCarrierDaughters, sexLinkedNormalDaughters, sexLinkedAffectedDaughters, sexLinkedAffectedTotal, sexLinkedTotal, fatherCrossCarrierDaughters, fatherCrossAffectedSons, sexLinked_outcome_sum, sexLinked_affected_eq_sons, sexLinked_half_sons_affected, sexLinked_affected_quarter, sexLinked_one_group_counts, fatherCross_all_daughters_carriers, fatherCross_no_affected_sons |
+| 29 | Polygenic trait bins | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave6, polyBins, polyAlleleMax, polyAlleleMin, polyGenotypeCombos, polyBins_eq_max_add_one, polyBins_succ, polyBins_zero, polyBins_three, polyAlleleMax_three, polyAlleleMin_eq, polyBins_pos, polyGenotypeCombos_zero, polyGenotypeCombos_succ, polyGenotypeCombos_one, polyGenotypeCombos_three, poly_three_loci_case |
 
 ## Evolution and phylogeny (7)
 
