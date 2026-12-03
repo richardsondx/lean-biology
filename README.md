@@ -22,9 +22,9 @@ Biology in Lean libraries: 1. This repo is the first library for this field in t
 
 The chart sorts the 50 bench problems for biology, in 7 subfields. Each problem sits in exactly one set.
 
-- Biology in Lean covers: 25 problems.
+- Biology in Lean covers: 29 problems.
 - Other Lean work covers: 4 problems.
-- Neither covers (the gap): 21 problems.
+- Neither covers (the gap): 17 problems.
 
 Who the other work is: Jones and Josephson, Reasoning about the Genetic Code in Lean, for all 4 problems.
 
