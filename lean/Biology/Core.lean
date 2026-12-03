@@ -1555,4 +1555,261 @@ theorem parsimony_ge_right (s : Nat) (l r : PhyloTree) :
   simp only [parsimonyScore]
   omega
 
+/-! ## Problem 34: Molecular clock distance
+
+The molecular clock says that differences between two lineages
+accumulate at a steady rate after they split from a common
+ancestor. If each lineage gains differences at `rate` per unit
+time and the lineages split `time` units ago, each lineage has
+gained `rate * time` differences, so the total distance between
+the two lineages is twice that: `2 * rate * time`. The distance
+is zero at the split itself, it grows with the time since the
+split, and it adds over consecutive time intervals.
+-/
+
+/-- Differences gained by one lineage since the split: the rate
+times the time since divergence. -/
+def lineageDivergence (rate time : Nat) : Nat :=
+  rate * time
+
+/-- Molecular clock distance between two lineages: the sum of the
+differences gained by both lineages since the split. -/
+def clockDistance (rate time : Nat) : Nat :=
+  2 * rate * time
+
+theorem clockDistance_eq_two_lineages (rate time : Nat) :
+    clockDistance rate time =
+      lineageDivergence rate time + lineageDivergence rate time := by
+  simp only [clockDistance, lineageDivergence]
+  rw [← Nat.two_mul (rate * time), Nat.mul_assoc]
+
+theorem clockDistance_zero_time (rate : Nat) :
+    clockDistance rate 0 = 0 := by
+  simp [clockDistance]
+
+theorem clockDistance_zero_rate (time : Nat) :
+    clockDistance 0 time = 0 := by
+  simp [clockDistance]
+
+theorem lineageDivergence_example :
+    lineageDivergence 3 10 = 30 := rfl
+
+theorem clockDistance_example : clockDistance 3 10 = 60 := rfl
+
+theorem clockDistance_mono_time (rate : Nat) {a b : Nat}
+    (h : a ≤ b) :
+    clockDistance rate a ≤ clockDistance rate b := by
+  simp only [clockDistance]
+  exact Nat.mul_le_mul_left (2 * rate) h
+
+theorem clockDistance_add_time (rate a b : Nat) :
+    clockDistance rate (a + b) =
+      clockDistance rate a + clockDistance rate b := by
+  simp only [clockDistance, Nat.mul_add]
+
+theorem clockDistance_double_time (rate time : Nat) :
+    clockDistance rate (2 * time) = 2 * clockDistance rate time := by
+  simp only [clockDistance]
+  ac_rfl
+
+/-! ## Problem 35: Speciation by isolation
+
+When two populations are geographically isolated, gene flow
+between them stops and genetic differences accumulate freely.
+Recorded in counts: an isolated population pair gains `perGen`
+differences per generation, so after `gens` generations the
+divergence is `gens * perGen`. Speciation is reached once the
+divergence reaches the reproductive isolation threshold: no
+divergence means no speciation, divergence grows with the number
+of isolated generations, and enough generations of isolation
+always reach any fixed threshold when differences keep arising.
+-/
+
+/-- Gene flow between two populations: zero when they are
+isolated, the recorded flow otherwise. -/
+def effectiveGeneFlow (isolated : Bool) (flow : Nat) : Nat :=
+  if isolated then 0 else flow
+
+/-- Divergence accumulated after `gens` generations of isolation
+at `perGen` new differences per generation. -/
+def isolationDivergence (gens perGen : Nat) : Nat :=
+  gens * perGen
+
+/-- Speciation is reached when the accumulated divergence is at
+least the reproductive isolation threshold. -/
+def IsSpeciated (gens perGen threshold : Nat) : Prop :=
+  threshold ≤ isolationDivergence gens perGen
+
+theorem effectiveGeneFlow_isolated (flow : Nat) :
+    effectiveGeneFlow true flow = 0 := rfl
+
+theorem effectiveGeneFlow_connected (flow : Nat) :
+    effectiveGeneFlow false flow = flow := rfl
+
+theorem isolationDivergence_zero : isolationDivergence 0 5 = 0 := rfl
+
+theorem isolationDivergence_one (perGen : Nat) :
+    isolationDivergence 1 perGen = perGen := by
+  simp [isolationDivergence]
+
+theorem isolationDivergence_succ (gens perGen : Nat) :
+    isolationDivergence (gens + 1) perGen =
+      isolationDivergence gens perGen + perGen := by
+  simp only [isolationDivergence, Nat.add_mul, Nat.one_mul]
+
+theorem not_speciated_at_split (perGen threshold : Nat)
+    (h : 0 < threshold) :
+    ¬ IsSpeciated 0 perGen threshold := by
+  simp only [IsSpeciated, isolationDivergence, Nat.zero_mul]
+  omega
+
+theorem speciated_at_threshold :
+    IsSpeciated 5 4 20 :=
+  show (20 : Nat) ≤ 20 from Nat.le_refl 20
+
+theorem speciated_example : IsSpeciated 10 3 25 :=
+  show (25 : Nat) ≤ 30 from by decide
+
+theorem speciation_mono_gens (perGen threshold : Nat) {a b : Nat}
+    (h : a ≤ b) (ha : IsSpeciated a perGen threshold) :
+    IsSpeciated b perGen threshold := by
+  simp only [IsSpeciated, isolationDivergence] at ha ⊢
+  calc threshold ≤ a * perGen := ha
+    _ ≤ b * perGen := Nat.mul_le_mul_right perGen h
+
+theorem speciation_eventually (perGen threshold : Nat)
+    (h : 0 < perGen) :
+    IsSpeciated threshold perGen threshold := by
+  simp only [IsSpeciated, isolationDivergence]
+  calc threshold = threshold * 1 := (Nat.mul_one threshold).symm
+    _ ≤ threshold * perGen := Nat.mul_le_mul_left threshold h
+
+/-! ## Problem 36: Fitness landscape peaks
+
+A fitness landscape assigns a fitness to each genotype. A
+genotype sits at a local peak when its fitness is at least the
+fitness of each neighbouring genotype: no single step to a
+neighbour improves fitness. A flat landscape, where every
+genotype has the same fitness, makes every genotype a local
+peak, and a peak value is an upper bound for its two neighbours.
+The recorded example landscape has fitness values 1, 4, 2, 5, 3
+at genotypes 0 to 4 and 3 beyond, so genotypes 1 and 3 are local
+peaks and genotype 2, sitting in the valley between them, is not.
+-/
+
+/-- A centre fitness is a local peak over its two neighbours
+when it is at least each neighbour's fitness. -/
+def isLocalPeak (left centre right : Nat) : Prop :=
+  left ≤ centre ∧ right ≤ centre
+
+/-- A genotype is at a local peak of landscape `f` when its
+fitness is a local peak over its two neighbours' fitnesses. -/
+def peakAt (f : Nat → Nat) (g : Nat) : Prop :=
+  isLocalPeak (f (g - 1)) (f g) (f (g + 1))
+
+/-- The recorded example fitness landscape. -/
+def landscapeFitness (g : Nat) : Nat :=
+  if g = 0 then 1
+  else if g = 1 then 4
+  else if g = 2 then 2
+  else if g = 3 then 5
+  else 3
+
+theorem isLocalPeak_flat (v : Nat) : isLocalPeak v v v :=
+  ⟨Nat.le_refl v, Nat.le_refl v⟩
+
+theorem isLocalPeak_left_le (left centre right : Nat)
+    (h : isLocalPeak left centre right) : left ≤ centre :=
+  h.1
+
+theorem isLocalPeak_right_le (left centre right : Nat)
+    (h : isLocalPeak left centre right) : right ≤ centre :=
+  h.2
+
+theorem isLocalPeak_symm (left centre right : Nat)
+    (h : isLocalPeak left centre right) :
+    isLocalPeak right centre left :=
+  ⟨h.2, h.1⟩
+
+theorem landscapeFitness_values :
+    landscapeFitness 0 = 1 ∧ landscapeFitness 1 = 4 ∧
+    landscapeFitness 2 = 2 ∧ landscapeFitness 3 = 5 ∧
+    landscapeFitness 4 = 3 := by
+  decide
+
+theorem landscape_peak_at_one : peakAt landscapeFitness 1 :=
+  show (1 : Nat) ≤ 4 ∧ (2 : Nat) ≤ 4 from ⟨by decide, by decide⟩
+
+theorem landscape_peak_at_three : peakAt landscapeFitness 3 :=
+  show (2 : Nat) ≤ 5 ∧ (3 : Nat) ≤ 5 from ⟨by decide, by decide⟩
+
+theorem landscape_not_peak_at_two :
+    ¬ peakAt landscapeFitness 2 := by
+  show ¬ ((4 : Nat) ≤ 2 ∧ (5 : Nat) ≤ 2)
+  intro h
+  exact absurd h.1 (by decide)
+
+theorem landscape_peak_three_is_highest_neighbourhood :
+    landscapeFitness 2 ≤ landscapeFitness 3 ∧
+    landscapeFitness 4 ≤ landscapeFitness 3 := by
+  decide
+
+/-! ## Problem 37: Bacterial growth doubling
+
+A bacterial population doubles in every generation: starting
+from `initial` cells, after one generation there are twice as
+many, and after `gens` generations there are
+`initial * 2 ^ gens` cells. So no generations means no growth,
+each extra generation doubles the count, the count never falls
+below the starting count, and growth over two consecutive spans
+of generations is the growth over the first span followed by
+growth over the second. The number of generations elapsed in a
+span of time is the time divided by the doubling time.
+-/
+
+/-- The number of bacteria after `gens` doublings, starting from
+`initial` cells. -/
+def bacteriaCount (initial gens : Nat) : Nat :=
+  initial * 2 ^ gens
+
+/-- The number of generations elapsed in `time` units when each
+generation takes `doublingTime` units. -/
+def generationsElapsed (time doublingTime : Nat) : Nat :=
+  time / doublingTime
+
+theorem bacteriaCount_zero_gens (initial : Nat) :
+    bacteriaCount initial 0 = initial := by
+  simp [bacteriaCount]
+
+theorem bacteriaCount_one_gen (initial : Nat) :
+    bacteriaCount initial 1 = 2 * initial := by
+  simp [bacteriaCount]
+  omega
+
+theorem bacteriaCount_succ (initial gens : Nat) :
+    bacteriaCount initial (gens + 1) =
+      2 * bacteriaCount initial gens := by
+  simp only [bacteriaCount, Nat.pow_succ]
+  ac_rfl
+
+theorem bacteriaCount_example : bacteriaCount 100 3 = 800 := rfl
+
+theorem bacteriaCount_ge_initial (initial gens : Nat) :
+    initial ≤ bacteriaCount initial gens := by
+  simp only [bacteriaCount]
+  calc initial = initial * 1 := (Nat.mul_one initial).symm
+    _ ≤ initial * 2 ^ gens :=
+        Nat.mul_le_mul_left initial (Nat.one_le_two_pow)
+
+theorem bacteriaCount_add_gens (initial a b : Nat) :
+    bacteriaCount initial (a + b) =
+      bacteriaCount (bacteriaCount initial a) b := by
+  simp only [bacteriaCount, Nat.pow_add, Nat.mul_assoc]
+
+theorem generationsElapsed_example :
+    generationsElapsed 60 20 = 3 := rfl
+
+theorem bacteriaCount_after_time :
+    bacteriaCount 50 (generationsElapsed 60 20) = 400 := rfl
+
 end Biology.Core
