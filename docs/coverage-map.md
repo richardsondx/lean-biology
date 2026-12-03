@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-biology.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 17. Other Lean work covers 4. Neither covers (the gap) 29. Total 50.
+Counts: Science in Lean covers 21. Other Lean work covers 4. Neither covers (the gap) 25. Total 50.
 
 ## Molecules of life (7)
 
@@ -40,15 +40,15 @@ Counts: Science in Lean covers 17. Other Lean work covers 4. Neither covers (the
 | 19 | Mitosis chromosome count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave4, mitosisDaughters, chromosomesPerDaughter, totalAfterMitosis, mitosisDaughters_eq, chromosomesPerDaughter_eq, chromosomesPerDaughter_diploid, chromosomesPerDaughter_human, totalAfterMitosis_eq, totalAfterMitosis_human, totalAfterMitosis_add |
 | 20 | Meiosis halving count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave4, meiosisDaughters, gameteChromosomes, totalAfterMeiosis, meiosisDaughters_eq, gameteChromosomes_diploid, gameteChromosomes_human, gameteChromosomes_zero, gamete_half_restores, fertilisation_restores_diploid, totalAfterMeiosis_diploid |
 | 21 | Organelle compartment count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave4, Organelle, animalCellOrganelles, plantCellOrganelles, animalCompartmentCount, plantCompartmentCount, animalCompartmentCount_eq, plantCompartmentCount_eq, plant_eq_animal_add_one, animal_lt_plant, chloroplast_in_plant, nucleus_in_animal |
-| 22 | Signal cascade amplification | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 22 | Signal cascade amplification | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave5, cascadeSignal, cascadeSignal_zero_steps, cascadeSignal_one_step, cascadeSignal_succ, cascadeSignal_two_steps, cascadeSignal_gain_one, cascadeSignal_ge_initial, cascadeSignal_mono_steps, cascadeSignal_example |
 
 ## Genetics and inheritance (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 23 | Mendel monohybrid ratio | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 24 | Dihybrid cross ratio | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 25 | Linked genes and recombination | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 23 | Mendel monohybrid ratio | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave5, monoAA, monoAa, monoaa, monoDominant, monoRecessive, monoTotal, mono_genotype_sum, mono_phenotype_sum, mono_dominant_eq_aa_add_Aa, mono_recessive_eq_aa, mono_dominant_ratio, mono_one_group_dominant, mono_one_group_recessive, mono_one_group_total |
+| 24 | Dihybrid cross ratio | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave5, diBothDominant, diFirstDominant, diSecondDominant, diBothRecessive, diTotal, di_phenotype_sum, di_both_dominant_ratio, di_first_eq_second, di_one_group_counts, di_one_group_total, di_dominant_first_gene |
+| 25 | Linked genes and recombination | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave5, linkedTotal, parentalFromTotal, linkedTotal_eq, recombinant_le_total, parental_le_total, linked_complete_linkage, linked_free_recombination, linked_free_recombinant_half, parentalFromTotal_recovers, linkedTotal_example |
 | 26 | Hardy-Weinberg frequencies | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 27 | Pedigree risk count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 28 | Sex-linked inheritance pattern | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
