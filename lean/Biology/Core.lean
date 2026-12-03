@@ -1812,4 +1812,268 @@ theorem generationsElapsed_example :
 theorem bacteriaCount_after_time :
     bacteriaCount 50 (generationsElapsed 60 20) = 400 := rfl
 
+/-! ## Problem 38: Virus replication cycle order
+
+A virus replication cycle runs through five stages in a fixed
+order: attachment to a host cell, then entry into the cell, then
+replication of the viral genome, then assembly of new virus
+particles, and then release from the cell, after which the cycle
+starts again with attachment. Each stage has an index in this
+order, from 0 for attachment to 4 for release, and the next stage
+after release is attachment again, so applying the next stage
+step five times returns to the start.
+-/
+
+inductive VirusStage where
+  | attachment | entry | replication | assembly | release
+  deriving DecidableEq, Repr
+
+/-- The index of a stage in the virus replication cycle order. -/
+def virusStageIndex : VirusStage → Nat
+  | .attachment => 0
+  | .entry => 1
+  | .replication => 2
+  | .assembly => 3
+  | .release => 4
+
+/-- The next stage in the virus replication cycle. -/
+def nextVirusStage : VirusStage → VirusStage
+  | .attachment => .entry
+  | .entry => .replication
+  | .replication => .assembly
+  | .assembly => .release
+  | .release => .attachment
+
+/-- The number of stages in the virus replication cycle. -/
+def virusStageCount : Nat := 5
+
+theorem nextVirusStage_attachment :
+    nextVirusStage .attachment = .entry := rfl
+
+theorem nextVirusStage_entry :
+    nextVirusStage .entry = .replication := rfl
+
+theorem nextVirusStage_replication :
+    nextVirusStage .replication = .assembly := rfl
+
+theorem nextVirusStage_assembly :
+    nextVirusStage .assembly = .release := rfl
+
+theorem nextVirusStage_release :
+    nextVirusStage .release = .attachment := rfl
+
+theorem virusStageIndex_order :
+    virusStageIndex .attachment < virusStageIndex .entry ∧
+    virusStageIndex .entry < virusStageIndex .replication ∧
+    virusStageIndex .replication < virusStageIndex .assembly ∧
+    virusStageIndex .assembly < virusStageIndex .release := by
+  decide
+
+theorem nextVirusStage_index_mod (s : VirusStage) :
+    virusStageIndex (nextVirusStage s) =
+      (virusStageIndex s + 1) % virusStageCount := by
+  cases s <;> rfl
+
+theorem nextVirusStage_cycle_five (s : VirusStage) :
+    nextVirusStage (nextVirusStage (nextVirusStage
+      (nextVirusStage (nextVirusStage s)))) = s := by
+  cases s <;> rfl
+
+theorem virusStageCount_eq : virusStageCount = 5 := rfl
+
+/-! ## Problem 39: Antibody and antigen binding count
+
+Each antibody in this recorded schema has 2 antigen binding
+sites, one at the tip of each arm, so `a` antibodies have
+`2 * a` binding sites in total. An antigen is bound only at a
+free binding site, and each site binds at most one antigen at
+a time, so with `a` antibodies and `n` antigens the number
+bound is the smaller of `2 * a` and `n`: binding never exceeds
+the site count, never exceeds the antigen count, and every
+antigen is bound when there are at least as many sites as
+antigens.
+-/
+
+/-- The binding sites per antibody: one at each arm tip. -/
+def bindingSitesPerAntibody : Nat := 2
+
+/-- The total antigen binding sites for `a` antibodies. -/
+def totalBindingSites (a : Nat) : Nat :=
+  bindingSitesPerAntibody * a
+
+/-- The number of antigens bound, given `a` antibodies and
+`n` available antigens. -/
+def boundAntigens (a n : Nat) : Nat :=
+  Nat.min (totalBindingSites a) n
+
+theorem totalBindingSites_eq (a : Nat) :
+    totalBindingSites a = 2 * a := rfl
+
+theorem totalBindingSites_zero : totalBindingSites 0 = 0 := rfl
+
+theorem totalBindingSites_one : totalBindingSites 1 = 2 := rfl
+
+theorem totalBindingSites_three : totalBindingSites 3 = 6 := rfl
+
+theorem totalBindingSites_add (a b : Nat) :
+    totalBindingSites (a + b) =
+      totalBindingSites a + totalBindingSites b := by
+  simp only [totalBindingSites, bindingSitesPerAntibody, Nat.mul_add]
+
+theorem boundAntigens_le_sites (a n : Nat) :
+    boundAntigens a n ≤ totalBindingSites a :=
+  Nat.min_le_left _ _
+
+theorem boundAntigens_le_antigens (a n : Nat) :
+    boundAntigens a n ≤ n :=
+  Nat.min_le_right _ _
+
+theorem boundAntigens_eq_antigens (a n : Nat)
+    (h : n ≤ totalBindingSites a) :
+    boundAntigens a n = n :=
+  Nat.min_eq_right h
+
+theorem boundAntigens_saturated (a n : Nat)
+    (h : totalBindingSites a ≤ n) :
+    boundAntigens a n = totalBindingSites a :=
+  Nat.min_eq_left h
+
+theorem boundAntigens_example : boundAntigens 3 10 = 6 := rfl
+
+theorem boundAntigens_no_antigen (a : Nat) :
+    boundAntigens a 0 = 0 := by
+  simp [boundAntigens]
+
+/-! ## Problem 40: Immune memory response speed
+
+After a first exposure the immune system keeps memory cells, so
+a second exposure is answered faster and more strongly. In this
+recorded textbook account the primary response has a lag of 7
+days before antibody appears and the secondary, memory response
+has a lag of 2 days, so the memory response starts 5 days sooner.
+The peak antibody level of the secondary response is also 10
+times the primary peak for the same recorded unit, so it is
+never below the primary peak and it grows strictly whenever the
+primary peak is positive.
+-/
+
+/-- Lag in days before the primary response produces antibody. -/
+def primaryLagDays : Nat := 7
+
+/-- Lag in days before the secondary, memory response produces
+antibody. -/
+def secondaryLagDays : Nat := 2
+
+/-- Peak antibody level of the secondary response, for a primary
+peak of `units`: ten times the primary peak. -/
+def secondaryPeak (units : Nat) : Nat :=
+  10 * units
+
+/-- Peak antibody level of the primary response, in the same
+recorded units. -/
+def primaryPeak (units : Nat) : Nat :=
+  units
+
+theorem secondaryLag_lt_primary :
+    secondaryLagDays < primaryLagDays := by
+  decide
+
+theorem lag_saved_by_memory :
+    primaryLagDays - secondaryLagDays = 5 := rfl
+
+theorem primaryLagDays_eq : primaryLagDays = 7 := rfl
+
+theorem secondaryLagDays_eq : secondaryLagDays = 2 := rfl
+
+theorem secondaryPeak_eq (units : Nat) :
+    secondaryPeak units = 10 * primaryPeak units := rfl
+
+theorem secondaryPeak_ge_primary (units : Nat) :
+    primaryPeak units ≤ secondaryPeak units := by
+  simp only [primaryPeak, secondaryPeak]
+  omega
+
+theorem secondaryPeak_strict (units : Nat) (h : 0 < units) :
+    primaryPeak units < secondaryPeak units := by
+  simp only [primaryPeak, secondaryPeak]
+  omega
+
+theorem secondaryPeak_zero : secondaryPeak 0 = 0 := rfl
+
+theorem secondaryPeak_example : secondaryPeak 5 = 50 := rfl
+
+theorem secondaryPeak_add (a b : Nat) :
+    secondaryPeak (a + b) = secondaryPeak a + secondaryPeak b := by
+  simp only [secondaryPeak, Nat.mul_add]
+
+/-! ## Problem 41: Antibiotic resistance spread
+
+Under antibiotic treatment, sensitive bacteria are killed while
+resistant bacteria keep dividing. Recorded in counts over
+`gens` generations of treatment: the resistant count doubles
+each generation, so it is `initial * 2 ^ gens`, while the
+sensitive count halves each generation, so it is
+`initial / 2 ^ gens`. So the resistant count never falls below
+its starting count, the sensitive count never rises above its
+starting count, and a resistant population that starts equal to
+a sensitive one overtakes it after any positive number of
+treatment generations when the starting count is large enough
+to survive the first halving, as the recorded example shows.
+-/
+
+/-- Resistant bacteria after `gens` generations under treatment,
+starting from `initial` resistant cells: doubling each
+generation. -/
+def resistantAfter (initial gens : Nat) : Nat :=
+  initial * 2 ^ gens
+
+/-- Sensitive bacteria after `gens` generations under treatment,
+starting from `initial` sensitive cells: halving each
+generation. -/
+def sensitiveAfter (initial gens : Nat) : Nat :=
+  initial / 2 ^ gens
+
+theorem resistantAfter_zero_gens (initial : Nat) :
+    resistantAfter initial 0 = initial := by
+  simp [resistantAfter]
+
+theorem resistantAfter_one_gen (initial : Nat) :
+    resistantAfter initial 1 = 2 * initial := by
+  simp [resistantAfter]
+  omega
+
+theorem resistantAfter_succ (initial gens : Nat) :
+    resistantAfter initial (gens + 1) =
+      2 * resistantAfter initial gens := by
+  simp only [resistantAfter, Nat.pow_succ]
+  ac_rfl
+
+theorem resistantAfter_ge_initial (initial gens : Nat) :
+    initial ≤ resistantAfter initial gens := by
+  simp only [resistantAfter]
+  calc initial = initial * 1 := (Nat.mul_one initial).symm
+    _ ≤ initial * 2 ^ gens :=
+        Nat.mul_le_mul_left initial (Nat.one_le_two_pow)
+
+theorem sensitiveAfter_le_initial (initial gens : Nat) :
+    sensitiveAfter initial gens ≤ initial :=
+  Nat.div_le_self initial _
+
+theorem sensitiveAfter_zero_gens (initial : Nat) :
+    sensitiveAfter initial 0 = initial := by
+  simp [sensitiveAfter]
+
+theorem sensitiveAfter_example : sensitiveAfter 800 3 = 100 := rfl
+
+theorem resistantAfter_example : resistantAfter 100 3 = 800 := rfl
+
+theorem resistant_overtakes_sensitive_example :
+    sensitiveAfter 800 3 < resistantAfter 100 3 := by
+  decide
+
+theorem resistantAfter_add_gens (initial a b : Nat) :
+    resistantAfter initial (a + b) =
+      resistantAfter (resistantAfter initial a) b := by
+  simp only [resistantAfter, Nat.pow_add, Nat.mul_assoc]
+
 end Biology.Core
