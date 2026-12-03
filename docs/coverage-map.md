@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-biology.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 37. Other Lean work covers 4. Neither covers (the gap) 9. Total 50.
+Counts: Science in Lean covers 41. Other Lean work covers 4. Neither covers (the gap) 5. Total 50.
 
 ## Molecules of life (7)
 
@@ -75,15 +75,15 @@ Counts: Science in Lean covers 37. Other Lean work covers 4. Neither covers (the
 | 39 | Antibody and antigen binding count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave9, bindingSitesPerAntibody, totalBindingSites, boundAntigens, totalBindingSites_eq, totalBindingSites_zero, totalBindingSites_one, totalBindingSites_three, totalBindingSites_add, boundAntigens_le_sites, boundAntigens_le_antigens, boundAntigens_eq_antigens, boundAntigens_saturated, boundAntigens_example, boundAntigens_no_antigen |
 | 40 | Immune memory response speed | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave9, primaryLagDays, secondaryLagDays, primaryPeak, secondaryPeak, secondaryLag_lt_primary, lag_saved_by_memory, primaryLagDays_eq, secondaryLagDays_eq, secondaryPeak_eq, secondaryPeak_ge_primary, secondaryPeak_strict, secondaryPeak_zero, secondaryPeak_example, secondaryPeak_add |
 | 41 | Antibiotic resistance spread | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave9, resistantAfter, sensitiveAfter, resistantAfter_zero_gens, resistantAfter_one_gen, resistantAfter_succ, resistantAfter_ge_initial, sensitiveAfter_le_initial, sensitiveAfter_zero_gens, sensitiveAfter_example, resistantAfter_example, resistant_overtakes_sensitive_example, resistantAfter_add_gens |
-| 42 | Phage lysis timing | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 43 | Biofilm growth layers | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 42 | Phage lysis timing | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03, latentPeriod, burstSize, lysisTime, phagesReleased, latentPeriod_eq, burstSize_eq, lysisTime_eq, lysisTime_zero, lysisTime_example, lysisTime_mono, lysisTime_strict_mono, lysisTime_iff, phagesReleased_zero, phagesReleased_one, phagesReleased_example, phagesReleased_add, phagesReleased_mono |
+| 43 | Biofilm growth layers | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03, biofilmLayers, biofilmLayers_zero_days, biofilmLayers_one_day, biofilmLayers_succ, biofilmLayers_example, biofilmLayers_mono_days, biofilmLayers_mono_initial, biofilmLayers_add_days, biofilmLayers_ge_initial |
 
 ## Systems and networks (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 44 | Gene network motif count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 45 | Metabolic pathway flux balance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 44 | Gene network motif count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03, directedEdges, feedForwardLoops, directedEdges_zero, directedEdges_one, directedEdges_three, directedEdges_four, directedEdges_mono, feedForwardLoops_zero, feedForwardLoops_two, feedForwardLoops_three, feedForwardLoops_four, feedForwardLoops_mono, feedForwardLoops_le_edges_cube |
+| 45 | Metabolic pathway flux balance | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03, fluxIn, fluxOut, netFlux, fluxBalanced, fluxIn_eq, fluxOut_eq, fluxBalanced_example, fluxBalanced_iff_netFlux_zero, netFlux_balanced_example, netFlux_surplus_example, netFlux_deficit_example, netFlux_pos_of_surplus, netFlux_neg_of_deficit, fluxBalanced_add, netFlux_add_inflows |
 | 46 | Feedback loop sign product | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 47 | Repressilator oscillation | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 48 | Metabolic rate scaling | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
