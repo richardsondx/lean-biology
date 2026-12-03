@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-biology.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 33. Other Lean work covers 4. Neither covers (the gap) 13. Total 50.
+Counts: Science in Lean covers 37. Other Lean work covers 4. Neither covers (the gap) 9. Total 50.
 
 ## Molecules of life (7)
 
@@ -71,10 +71,10 @@ Counts: Science in Lean covers 33. Other Lean work covers 4. Neither covers (the
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
 | 37 | Bacterial growth doubling | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave8, bacteriaCount, generationsElapsed, bacteriaCount_zero_gens, bacteriaCount_one_gen, bacteriaCount_succ, bacteriaCount_example, bacteriaCount_ge_initial, bacteriaCount_add_gens, generationsElapsed_example, bacteriaCount_after_time |
-| 38 | Virus replication cycle order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 39 | Antibody and antigen binding count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 40 | Immune memory response speed | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 41 | Antibiotic resistance spread | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 38 | Virus replication cycle order | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave9, VirusStage, virusStageIndex, nextVirusStage, virusStageCount, nextVirusStage_attachment, nextVirusStage_entry, nextVirusStage_replication, nextVirusStage_assembly, nextVirusStage_release, virusStageIndex_order, nextVirusStage_index_mod, nextVirusStage_cycle_five, virusStageCount_eq |
+| 39 | Antibody and antigen binding count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave9, bindingSitesPerAntibody, totalBindingSites, boundAntigens, totalBindingSites_eq, totalBindingSites_zero, totalBindingSites_one, totalBindingSites_three, totalBindingSites_add, boundAntigens_le_sites, boundAntigens_le_antigens, boundAntigens_eq_antigens, boundAntigens_saturated, boundAntigens_example, boundAntigens_no_antigen |
+| 40 | Immune memory response speed | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave9, primaryLagDays, secondaryLagDays, primaryPeak, secondaryPeak, secondaryLag_lt_primary, lag_saved_by_memory, primaryLagDays_eq, secondaryLagDays_eq, secondaryPeak_eq, secondaryPeak_ge_primary, secondaryPeak_strict, secondaryPeak_zero, secondaryPeak_example, secondaryPeak_add |
+| 41 | Antibiotic resistance spread | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave9, resistantAfter, sensitiveAfter, resistantAfter_zero_gens, resistantAfter_one_gen, resistantAfter_succ, resistantAfter_ge_initial, sensitiveAfter_le_initial, sensitiveAfter_zero_gens, sensitiveAfter_example, resistantAfter_example, resistant_overtakes_sensitive_example, resistantAfter_add_gens |
 | 42 | Phage lysis timing | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 43 | Biofilm growth layers | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 
