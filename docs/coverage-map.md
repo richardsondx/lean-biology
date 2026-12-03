@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-biology.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 29. Other Lean work covers 4. Neither covers (the gap) 17. Total 50.
+Counts: Science in Lean covers 33. Other Lean work covers 4. Neither covers (the gap) 13. Total 50.
 
 ## Molecules of life (7)
 
@@ -62,15 +62,15 @@ Counts: Science in Lean covers 29. Other Lean work covers 4. Neither covers (the
 | 31 | Genetic drift in small populations | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave7, driftUp, driftDown, driftHeteroAfter, driftHeteroBefore, driftUp_le_population, driftDown_le, driftUp_at_fixation, driftDown_at_loss, driftUp_zero_population, driftUp_example, driftDown_example, drift_hetero_le, drift_hetero_example |
 | 32 | Mutation-selection balance | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave7, mutSelNext, balanceAlleleCount, mutSelNext_at_balance, mutSelNext_grows, mutSelNext_falls, balanceAlleleCount_exact, balanceAlleleCount_example, balance_selection_loss, mutSelNext_example |
 | 33 | Phylogenetic tree parsimony | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave7, PhyloTree, rootState, parsimonyScore, rootState_leaf, rootState_node, parsimony_leaf, parsimony_matching_children, parsimony_uniform_cherry, parsimony_one_change, parsimony_two_changes, parsimony_nested_example, parsimony_ge_left, parsimony_ge_right |
-| 34 | Molecular clock distance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 35 | Speciation by isolation | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 36 | Fitness landscape peaks | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 34 | Molecular clock distance | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave8, lineageDivergence, clockDistance, clockDistance_eq_two_lineages, clockDistance_zero_time, clockDistance_zero_rate, lineageDivergence_example, clockDistance_example, clockDistance_mono_time, clockDistance_add_time, clockDistance_double_time |
+| 35 | Speciation by isolation | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave8, effectiveGeneFlow, isolationDivergence, IsSpeciated, effectiveGeneFlow_isolated, effectiveGeneFlow_connected, isolationDivergence_zero, isolationDivergence_one, isolationDivergence_succ, not_speciated_at_split, speciated_at_threshold, speciated_example, speciation_mono_gens, speciation_eventually |
+| 36 | Fitness landscape peaks | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave8, isLocalPeak, peakAt, landscapeFitness, isLocalPeak_flat, isLocalPeak_left_le, isLocalPeak_right_le, isLocalPeak_symm, landscapeFitness_values, landscape_peak_at_one, landscape_peak_at_three, landscape_not_peak_at_two, landscape_peak_three_is_highest_neighbourhood |
 
 ## Microbes and immunity (7)
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 37 | Bacterial growth doubling | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 37 | Bacterial growth doubling | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave8, bacteriaCount, generationsElapsed, bacteriaCount_zero_gens, bacteriaCount_one_gen, bacteriaCount_succ, bacteriaCount_example, bacteriaCount_ge_initial, bacteriaCount_add_gens, generationsElapsed_example, bacteriaCount_after_time |
 | 38 | Virus replication cycle order | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 39 | Antibody and antigen binding count | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 40 | Immune memory response speed | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
