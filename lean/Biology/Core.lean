@@ -735,4 +735,250 @@ theorem nucleus_in_animal :
     Organelle.nucleus ∈ animalCellOrganelles := by
   decide
 
+/-! ## Problem 22: Signal cascade amplification
+
+A signalling cascade amplifies a signal step by step: each step
+multiplies the current signal by the step gain. So after no steps
+the signal is the starting signal, after one step it is the
+starting signal times the gain, and after `k + 1` steps it is the
+signal after `k` steps times the gain once more. A gain above 1
+therefore grows the signal at every step, while a gain of 1 keeps
+it fixed.
+-/
+
+/-- The signal after `steps` cascade steps, starting from `initial`
+with per step gain `gain`: each step multiplies by `gain`. -/
+def cascadeSignal (initial gain : Nat) : Nat → Nat
+  | 0 => initial
+  | (s + 1) => cascadeSignal initial gain s * gain
+
+theorem cascadeSignal_zero_steps (initial gain : Nat) :
+    cascadeSignal initial gain 0 = initial := rfl
+
+theorem cascadeSignal_one_step (initial gain : Nat) :
+    cascadeSignal initial gain 1 = initial * gain := by
+  simp [cascadeSignal]
+
+theorem cascadeSignal_succ (initial gain s : Nat) :
+    cascadeSignal initial gain (s + 1) =
+      cascadeSignal initial gain s * gain := rfl
+
+theorem cascadeSignal_two_steps (initial gain : Nat) :
+    cascadeSignal initial gain 2 = initial * gain * gain := by
+  simp [cascadeSignal]
+
+theorem cascadeSignal_gain_one (initial s : Nat) :
+    cascadeSignal initial 1 s = initial := by
+  induction s with
+  | zero => rfl
+  | succ k ih =>
+    simp only [cascadeSignal]
+    rw [ih]
+    simp
+
+theorem cascadeSignal_ge_initial (initial : Nat) {g : Nat}
+    (hg : 1 ≤ g) (s : Nat) :
+    initial ≤ cascadeSignal initial g s := by
+  induction s with
+  | zero => exact Nat.le_refl initial
+  | succ k ih =>
+    simp only [cascadeSignal]
+    calc initial ≤ cascadeSignal initial g k := ih
+      _ = cascadeSignal initial g k * 1 := (Nat.mul_one _).symm
+      _ ≤ cascadeSignal initial g k * g :=
+          Nat.mul_le_mul_left _ hg
+
+theorem cascadeSignal_mono_steps (initial : Nat) {g : Nat}
+    (hg : 1 ≤ g) (s : Nat) :
+    initial ≤ cascadeSignal initial g (s + 1) :=
+  cascadeSignal_ge_initial initial hg (s + 1)
+
+theorem cascadeSignal_example : cascadeSignal 2 3 3 = 54 := by
+  decide
+
+/-! ## Problem 23: Mendel monohybrid ratio
+
+A monohybrid cross of two heterozygotes, Aa by Aa, gives offspring
+genotypes in the ratio 1 AA to 2 Aa to 1 aa, counted over each
+group of 4 offspring. The phenotypes follow the 3 to 1 ratio: the
+AA and Aa offspring show the dominant trait, 3 in each group of 4,
+and only the aa offspring show the recessive trait, 1 in each
+group of 4.
+-/
+
+/-- AA offspring in `groups` groups of 4 monohybrid offspring. -/
+def monoAA (groups : Nat) : Nat :=
+  1 * groups
+
+/-- Heterozygous Aa offspring in `groups` groups of 4. -/
+def monoAa (groups : Nat) : Nat :=
+  2 * groups
+
+/-- Recessive aa offspring in `groups` groups of 4. -/
+def monoaa (groups : Nat) : Nat :=
+  1 * groups
+
+/-- Offspring showing the dominant trait in `groups` groups of 4:
+the AA and Aa offspring together. -/
+def monoDominant (groups : Nat) : Nat :=
+  3 * groups
+
+/-- Offspring showing the recessive trait in `groups` groups of 4:
+the aa offspring. -/
+def monoRecessive (groups : Nat) : Nat :=
+  1 * groups
+
+/-- Total offspring in `groups` groups of 4. -/
+def monoTotal (groups : Nat) : Nat :=
+  4 * groups
+
+theorem mono_genotype_sum (groups : Nat) :
+    monoAA groups + monoAa groups + monoaa groups = monoTotal groups := by
+  simp only [monoAA, monoAa, monoaa, monoTotal]
+  omega
+
+theorem mono_phenotype_sum (groups : Nat) :
+    monoDominant groups + monoRecessive groups = monoTotal groups := by
+  simp only [monoDominant, monoRecessive, monoTotal]
+  omega
+
+theorem mono_dominant_eq_aa_add_Aa (groups : Nat) :
+    monoDominant groups = monoAA groups + monoAa groups := by
+  simp only [monoDominant, monoAA, monoAa]
+  omega
+
+theorem mono_recessive_eq_aa (groups : Nat) :
+    monoRecessive groups = monoaa groups := rfl
+
+theorem mono_dominant_ratio (groups : Nat) :
+    monoDominant groups = 3 * monoRecessive groups := by
+  simp only [monoDominant, monoRecessive]
+  omega
+
+theorem mono_one_group_dominant : monoDominant 1 = 3 := rfl
+
+theorem mono_one_group_recessive : monoRecessive 1 = 1 := rfl
+
+theorem mono_one_group_total : monoTotal 1 = 4 := rfl
+
+/-! ## Problem 24: Dihybrid cross ratio
+
+A dihybrid cross of two double heterozygotes, AaBb by AaBb, with
+the two genes assorting independently, gives phenotypes in the
+ratio 9 to 3 to 3 to 1, counted over each group of 16 offspring:
+9 show both dominant traits, 3 show the first dominant trait only,
+3 show the second dominant trait only, and 1 shows both recessive
+traits. The four phenotype counts sum to the full group of 16.
+-/
+
+/-- Offspring showing both dominant traits in `groups` groups
+of 16 dihybrid offspring. -/
+def diBothDominant (groups : Nat) : Nat :=
+  9 * groups
+
+/-- Offspring showing only the first dominant trait in `groups`
+groups of 16. -/
+def diFirstDominant (groups : Nat) : Nat :=
+  3 * groups
+
+/-- Offspring showing only the second dominant trait in `groups`
+groups of 16. -/
+def diSecondDominant (groups : Nat) : Nat :=
+  3 * groups
+
+/-- Offspring showing both recessive traits in `groups` groups
+of 16. -/
+def diBothRecessive (groups : Nat) : Nat :=
+  1 * groups
+
+/-- Total offspring in `groups` groups of 16. -/
+def diTotal (groups : Nat) : Nat :=
+  16 * groups
+
+theorem di_phenotype_sum (groups : Nat) :
+    diBothDominant groups + diFirstDominant groups +
+      diSecondDominant groups + diBothRecessive groups =
+      diTotal groups := by
+  simp only [diBothDominant, diFirstDominant, diSecondDominant,
+    diBothRecessive, diTotal]
+  omega
+
+theorem di_both_dominant_ratio (groups : Nat) :
+    diBothDominant groups = 9 * diBothRecessive groups := by
+  simp only [diBothDominant, diBothRecessive]
+  omega
+
+theorem di_first_eq_second (groups : Nat) :
+    diFirstDominant groups = diSecondDominant groups := rfl
+
+theorem di_one_group_counts :
+    diBothDominant 1 = 9 ∧ diFirstDominant 1 = 3 ∧
+    diSecondDominant 1 = 3 ∧ diBothRecessive 1 = 1 := by
+  decide
+
+theorem di_one_group_total : diTotal 1 = 16 := rfl
+
+theorem di_dominant_first_gene (groups : Nat) :
+    diBothDominant groups + diFirstDominant groups = 12 * groups := by
+  simp only [diBothDominant, diFirstDominant]
+  omega
+
+/-! ## Problem 25: Linked genes and recombination
+
+Offspring of a cross involving two genes are counted as parental
+type or recombinant type. The total offspring count is the
+parental count plus the recombinant count, so neither count
+exceeds the total. Complete linkage gives no recombinant
+offspring at all, so the total is then just the parental count.
+Genes far apart or on different chromosomes recombine freely, so
+parental and recombinant counts are equal and the total is twice
+each count. The recombination frequency is the recombinant share
+of the total: it is 0 under complete linkage and one half under
+free recombination, recorded here by counts rather than division.
+-/
+
+/-- Total offspring from parental and recombinant counts. -/
+def linkedTotal (parental recombinant : Nat) : Nat :=
+  parental + recombinant
+
+/-- The parental count recovered from a total and a recombinant
+count. -/
+def parentalFromTotal (total recombinant : Nat) : Nat :=
+  total - recombinant
+
+theorem linkedTotal_eq (parental recombinant : Nat) :
+    linkedTotal parental recombinant = parental + recombinant := rfl
+
+theorem recombinant_le_total (parental recombinant : Nat) :
+    recombinant ≤ linkedTotal parental recombinant := by
+  simp only [linkedTotal]
+  omega
+
+theorem parental_le_total (parental recombinant : Nat) :
+    parental ≤ linkedTotal parental recombinant := by
+  simp only [linkedTotal]
+  omega
+
+theorem linked_complete_linkage (parental : Nat) :
+    linkedTotal parental 0 = parental := by
+  simp [linkedTotal]
+
+theorem linked_free_recombination (n : Nat) :
+    linkedTotal n n = 2 * n := by
+  simp only [linkedTotal]
+  omega
+
+theorem linked_free_recombinant_half (n : Nat) :
+    2 * n = linkedTotal n n ∧ linkedTotal n n = n + n := by
+  constructor
+  · exact (linked_free_recombination n).symm
+  · rfl
+
+theorem parentalFromTotal_recovers (parental recombinant : Nat) :
+    parentalFromTotal (linkedTotal parental recombinant) recombinant =
+      parental := by
+  simp [parentalFromTotal, linkedTotal]
+
+theorem linkedTotal_example : linkedTotal 92 8 = 100 := rfl
+
 end Biology.Core
