@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-biology.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 41. Other Lean work covers 4. Neither covers (the gap) 5. Total 50.
+Counts: Science in Lean covers 45. Other Lean work covers 4. Neither covers (the gap) 1. Total 50.
 
 ## Molecules of life (7)
 
@@ -84,10 +84,10 @@ Counts: Science in Lean covers 41. Other Lean work covers 4. Neither covers (the
 |---|---|---|---|
 | 44 | Gene network motif count | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03, directedEdges, feedForwardLoops, directedEdges_zero, directedEdges_one, directedEdges_three, directedEdges_four, directedEdges_mono, feedForwardLoops_zero, feedForwardLoops_two, feedForwardLoops_three, feedForwardLoops_four, feedForwardLoops_mono, feedForwardLoops_le_edges_cube |
 | 45 | Metabolic pathway flux balance | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03, fluxIn, fluxOut, netFlux, fluxBalanced, fluxIn_eq, fluxOut_eq, fluxBalanced_example, fluxBalanced_iff_netFlux_zero, netFlux_balanced_example, netFlux_surplus_example, netFlux_deficit_example, netFlux_pos_of_surplus, netFlux_neg_of_deficit, fluxBalanced_add, netFlux_add_inflows |
-| 46 | Feedback loop sign product | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 47 | Repressilator oscillation | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 48 | Metabolic rate scaling | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 49 | Development pattern gradient | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 46 | Feedback loop sign product | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03-wave3, LoopSign, signMul, loopSign, IsNegativeFeedback, IsPositiveFeedback, signMul_negative_negative, signMul_comm, signMul_assoc, loopSign_two_negatives, loopSign_three_negatives, negativeFeedback_single_repressing, positiveFeedback_two_repressing, loopSign_append |
+| 47 | Repressilator oscillation | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03-wave3, repressNext, repressGeneCount, repressHighGene, repressNext_apply, repressNext_thrice, repressHighGene_period, repressHighGene_changes, repressHighGene_three_distinct, repressHighGene_lt_three |
+| 48 | Metabolic rate scaling | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03-wave3, kleiberMass, kleiberRate, kleiber_law, kleiber_example_two, kleiber_example_three, kleiberRate_mono, kleiberMass_mono, kleiberRate_le_mass, kleiberRate_double, kleiberMass_double |
+| 49 | Development pattern gradient | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03-wave3, morphogenConc, morphogenRange, morphogenConc_at_source, morphogenConc_example, morphogenConc_le_source, morphogenConc_mono_dist, morphogenConc_step, morphogenConc_zero_beyond, morphogenConc_add_dist |
 | 50 | Cell differentiation tree | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 
 ## Counting rule
