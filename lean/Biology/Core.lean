@@ -1305,4 +1305,254 @@ theorem poly_three_loci_case :
     polyAlleleMax 3 = 6 := by
   decide
 
+/-! ## Problem 30: Selection changes allele share
+
+Selection gives copies of a favoured allele a higher fitness.
+Recorded in counts: with `a` copies of the favoured allele, `b`
+copies of the other allele, and fitness factor `f`, one round of
+selection leaves `f * a` favoured copies and `b` other copies.
+So the favoured count never falls when `f ≥ 1`, it grows strictly
+when the fitness is at least 2 and any favoured copy exists, and
+at fitness 2 the favoured to other odds exactly double: the
+favoured share of the population rises.
+-/
+
+/-- Favoured allele copies after selection: fitness times the
+starting favoured count. -/
+def selFavoured (a f : Nat) : Nat :=
+  f * a
+
+/-- Other allele copies after selection: unchanged, fitness 1. -/
+def selOther (b : Nat) : Nat :=
+  b
+
+/-- Total allele copies after selection. -/
+def selTotal (a b f : Nat) : Nat :=
+  selFavoured a f + selOther b
+
+theorem selTotal_eq (a b f : Nat) :
+    selTotal a b f = f * a + b := rfl
+
+theorem selFavoured_double (a : Nat) :
+    selFavoured a 2 = 2 * a := rfl
+
+theorem selOther_eq (b : Nat) : selOther b = b := rfl
+
+theorem sel_favoured_ge (a : Nat) {f : Nat} (hf : 1 ≤ f) :
+    a ≤ selFavoured a f := by
+  show a ≤ f * a
+  calc a = 1 * a := (Nat.one_mul a).symm
+    _ ≤ f * a := Nat.mul_le_mul_right a hf
+
+theorem sel_favoured_strict (a f : Nat) (ha : 0 < a) (hf : 2 ≤ f) :
+    a < selFavoured a f := by
+  show a < f * a
+  calc a < a + a := by omega
+    _ = 2 * a := (Nat.two_mul a).symm
+    _ ≤ f * a := Nat.mul_le_mul_right a hf
+
+theorem sel_odds_double (a b : Nat) :
+    selFavoured a 2 * selOther b = 2 * (a * b) := by
+  simp only [selFavoured, selOther]
+  rw [Nat.mul_assoc]
+
+theorem sel_odds_increase (a b : Nat) (ha : 0 < a) (hb : 0 < b) :
+    a * b < selFavoured a 2 * selOther b := by
+  rw [sel_odds_double]
+  have h : 0 < a * b := Nat.mul_pos ha hb
+  omega
+
+theorem sel_total_increases (a b : Nat) (ha : 0 < a) :
+    a + b < selTotal a b 2 := by
+  simp only [selTotal, selFavoured, selOther]
+  omega
+
+theorem sel_example :
+    selFavoured 30 2 = 60 ∧ selTotal 30 70 2 = 130 := by
+  decide
+
+/-! ## Problem 31: Genetic drift in small populations
+
+Genetic drift is the random change of an allele copy count in a
+finite population. Recorded in counts for a population of `n`
+copies: one drift step moves the favoured copy count up by one,
+bounded by the population size, or down by one, bounded below by
+zero. The endpoints are absorbing: a lost allele, count 0, cannot
+drift down, and a fixed allele, count `n`, cannot drift up. Drift
+also erodes heterozygosity: scaled by `2 * n`, the heterozygosity
+after one generation is the old heterozygosity times `2 * n - 1`
+instead of `2 * n`, so it never grows under drift alone.
+-/
+
+/-- Copy count after an upward drift step in a population of `n`:
+one more copy, but never above the population size. -/
+def driftUp (n k : Nat) : Nat :=
+  Nat.min (k + 1) n
+
+/-- Copy count after a downward drift step: one fewer copy, but
+never below zero. -/
+def driftDown (k : Nat) : Nat :=
+  k - 1
+
+/-- Heterozygosity after one drift generation, scaled by `2 * n`:
+the starting heterozygosity times `2 * n - 1`. -/
+def driftHeteroAfter (h n : Nat) : Nat :=
+  h * (2 * n - 1)
+
+/-- Heterozygosity before drift, on the same `2 * n` scale. -/
+def driftHeteroBefore (h n : Nat) : Nat :=
+  h * (2 * n)
+
+theorem driftUp_le_population (n k : Nat) :
+    driftUp n k ≤ n :=
+  Nat.min_le_right (k + 1) n
+
+theorem driftDown_le (k : Nat) : driftDown k ≤ k := by
+  simp only [driftDown]
+  omega
+
+theorem driftUp_at_fixation (n : Nat) : driftUp n n = n := by
+  simp [driftUp]
+
+theorem driftDown_at_loss : driftDown 0 = 0 := rfl
+
+theorem driftUp_zero_population : driftUp 0 0 = 0 := rfl
+
+theorem driftUp_example : driftUp 10 3 = 4 := rfl
+
+theorem driftDown_example : driftDown 3 = 2 := rfl
+
+theorem drift_hetero_le (h n : Nat) :
+    driftHeteroAfter h n ≤ driftHeteroBefore h n := by
+  simp only [driftHeteroAfter, driftHeteroBefore]
+  apply Nat.mul_le_mul_left
+  omega
+
+theorem drift_hetero_example :
+    driftHeteroAfter 10 5 = 90 ∧ driftHeteroBefore 10 5 = 100 := by
+  decide
+
+/-! ## Problem 32: Mutation-selection balance
+
+Mutation adds copies of a deleterious allele and selection removes
+them. The copy count next generation is the current count plus the
+mutation gain minus the selection loss, so the count is fixed
+exactly at the balance point where the gain equals the loss, it
+grows when mutation gains more than selection removes, and it
+falls when selection removes more. At the textbook balance the
+equilibrium count is the mutation input divided by the selection
+strength, recorded here in whole copies: when the mutation input
+is `s * k`, the balance count is exactly `k`.
+-/
+
+/-- Allele copies next generation: current copies plus the
+mutation gain minus the selection loss. -/
+def mutSelNext (m gain loss : Nat) : Nat :=
+  m + gain - loss
+
+/-- The balance allele count for mutation input `mu` and
+selection strength `s`: `mu` divided by `s`. -/
+def balanceAlleleCount (mu s : Nat) : Nat :=
+  mu / s
+
+theorem mutSelNext_at_balance (m gain : Nat) :
+    mutSelNext m gain gain = m := by
+  simp only [mutSelNext]
+  omega
+
+theorem mutSelNext_grows (m gain loss : Nat)
+    (h : loss < gain) (hl : loss ≤ m + gain) :
+    m < mutSelNext m gain loss := by
+  simp only [mutSelNext]
+  omega
+
+theorem mutSelNext_falls (m gain loss : Nat)
+    (h : gain < loss) (hl : loss ≤ m + gain) :
+    mutSelNext m gain loss < m := by
+  simp only [mutSelNext]
+  omega
+
+theorem balanceAlleleCount_exact (s k : Nat) (hs : 0 < s) :
+    balanceAlleleCount (s * k) s = k := by
+  simp only [balanceAlleleCount]
+  exact Nat.mul_div_cancel_left k hs
+
+theorem balanceAlleleCount_example :
+    balanceAlleleCount 20 10 = 2 := rfl
+
+theorem balance_selection_loss (s k : Nat) (hs : 0 < s) :
+    s * balanceAlleleCount (s * k) s = s * k := by
+  rw [balanceAlleleCount_exact s k hs]
+
+theorem mutSelNext_example : mutSelNext 5 3 3 = 5 := rfl
+
+/-! ## Problem 33: Phylogenetic tree parsimony
+
+A phylogenetic tree here is a rooted binary tree whose nodes and
+leaves carry a character state. The parsimony score of a labelled
+tree is the number of edges along which the state changes: a leaf
+scores 0, and an internal node adds 1 for each child whose root
+state differs from its own, plus the scores of the two subtrees.
+A tree whose states never change scores 0, and each state change
+on an edge adds exactly 1 to the score, so the most parsimonious
+labelling is the one with the smallest score.
+-/
+
+inductive PhyloTree where
+  | leaf (state : Nat)
+  | node (state : Nat) (left right : PhyloTree)
+  deriving DecidableEq, Repr
+
+/-- The state at the root of a labelled tree. -/
+def rootState : PhyloTree → Nat
+  | .leaf s => s
+  | .node s _ _ => s
+
+/-- The parsimony score: the number of state changes along the
+edges of the tree. -/
+def parsimonyScore : PhyloTree → Nat
+  | .leaf _ => 0
+  | .node s l r =>
+    (if rootState l = s then 0 else 1) +
+    (if rootState r = s then 0 else 1) +
+    parsimonyScore l + parsimonyScore r
+
+theorem rootState_leaf (s : Nat) :
+    rootState (.leaf s) = s := rfl
+
+theorem rootState_node (s : Nat) (l r : PhyloTree) :
+    rootState (.node s l r) = s := rfl
+
+theorem parsimony_leaf (s : Nat) :
+    parsimonyScore (.leaf s) = 0 := rfl
+
+theorem parsimony_matching_children (s : Nat) (l r : PhyloTree)
+    (hl : rootState l = s) (hr : rootState r = s) :
+    parsimonyScore (.node s l r) =
+      parsimonyScore l + parsimonyScore r := by
+  simp [parsimonyScore, hl, hr]
+
+theorem parsimony_uniform_cherry :
+    parsimonyScore (.node 0 (.leaf 0) (.leaf 0)) = 0 := rfl
+
+theorem parsimony_one_change :
+    parsimonyScore (.node 0 (.leaf 0) (.leaf 1)) = 1 := rfl
+
+theorem parsimony_two_changes :
+    parsimonyScore (.node 0 (.leaf 1) (.leaf 2)) = 2 := rfl
+
+theorem parsimony_nested_example :
+    parsimonyScore
+      (.node 0 (.node 1 (.leaf 1) (.leaf 1)) (.leaf 0)) = 1 := rfl
+
+theorem parsimony_ge_left (s : Nat) (l r : PhyloTree) :
+    parsimonyScore l ≤ parsimonyScore (.node s l r) := by
+  simp only [parsimonyScore]
+  omega
+
+theorem parsimony_ge_right (s : Nat) (l r : PhyloTree) :
+    parsimonyScore r ≤ parsimonyScore (.node s l r) := by
+  simp only [parsimonyScore]
+  omega
+
 end Biology.Core

@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-biology.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 25. Other Lean work covers 4. Neither covers (the gap) 21. Total 50.
+Counts: Science in Lean covers 29. Other Lean work covers 4. Neither covers (the gap) 17. Total 50.
 
 ## Molecules of life (7)
 
@@ -58,10 +58,10 @@ Counts: Science in Lean covers 25. Other Lean work covers 4. Neither covers (the
 
 | # | Problem | Status | Source or rule |
 |---|---|---|---|
-| 30 | Selection changes allele share | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 31 | Genetic drift in small populations | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 32 | Mutation-selection balance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
-| 33 | Phylogenetic tree parsimony | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 30 | Selection changes allele share | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave7, selFavoured, selOther, selTotal, selTotal_eq, selFavoured_double, selOther_eq, sel_favoured_ge, sel_favoured_strict, sel_odds_double, sel_odds_increase, sel_total_increases, sel_example |
+| 31 | Genetic drift in small populations | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave7, driftUp, driftDown, driftHeteroAfter, driftHeteroBefore, driftUp_le_population, driftDown_le, driftUp_at_fixation, driftDown_at_loss, driftUp_zero_population, driftUp_example, driftDown_example, drift_hetero_le, drift_hetero_example |
+| 32 | Mutation-selection balance | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave7, mutSelNext, balanceAlleleCount, mutSelNext_at_balance, mutSelNext_grows, mutSelNext_falls, balanceAlleleCount_exact, balanceAlleleCount_example, balance_selection_loss, mutSelNext_example |
+| 33 | Phylogenetic tree parsimony | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-02-wave7, PhyloTree, rootState, parsimonyScore, rootState_leaf, rootState_node, parsimony_leaf, parsimony_matching_children, parsimony_uniform_cherry, parsimony_one_change, parsimony_two_changes, parsimony_nested_example, parsimony_ge_left, parsimony_ge_right |
 | 34 | Molecular clock distance | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 35 | Speciation by isolation | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
 | 36 | Fitness landscape peaks | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
