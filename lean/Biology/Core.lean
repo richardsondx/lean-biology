@@ -2351,4 +2351,298 @@ theorem netFlux_add_inflows (a b c outA outB : Nat) :
   simp only [netFlux, fluxIn, fluxOut]
   omega
 
+/-! ## Problem 46: Feedback loop sign product
+
+Each edge in a feedback loop has a sign: an activating edge is
+positive and a repressing edge is negative. The sign of the whole
+loop is the product of the edge signs, recorded here with a sign
+enum and its multiplication table instead of integers. A loop
+with an even count of repressing edges is positive, and a loop
+with an odd count is negative: a negative loop is a negative
+feedback loop, which stabilises, and a positive loop is a
+positive feedback loop, which amplifies. The empty loop is
+positive, and the sign of two loops joined in series is the
+product of their signs.
+-/
+
+inductive LoopSign where
+  | positive | negative
+  deriving DecidableEq, Repr
+
+/-- The product of two edge signs: positive times any sign is
+that sign, and negative times negative is positive. -/
+def signMul : LoopSign → LoopSign → LoopSign
+  | .positive, s => s
+  | .negative, .positive => .negative
+  | .negative, .negative => .positive
+
+/-- The sign of a whole feedback loop: the product of its edge
+signs, with the empty loop positive. -/
+def loopSign : List LoopSign → LoopSign
+  | [] => .positive
+  | s :: rest => signMul s (loopSign rest)
+
+/-- A loop is a negative feedback loop when its sign is
+negative. -/
+def IsNegativeFeedback (edges : List LoopSign) : Prop :=
+  loopSign edges = .negative
+
+/-- A loop is a positive feedback loop when its sign is
+positive. -/
+def IsPositiveFeedback (edges : List LoopSign) : Prop :=
+  loopSign edges = .positive
+
+theorem signMul_positive_positive :
+    signMul .positive .positive = .positive := rfl
+
+theorem signMul_positive_negative :
+    signMul .positive .negative = .negative := rfl
+
+theorem signMul_negative_positive :
+    signMul .negative .positive = .negative := rfl
+
+theorem signMul_negative_negative :
+    signMul .negative .negative = .positive := rfl
+
+theorem signMul_positive_left (s : LoopSign) :
+    signMul .positive s = s := rfl
+
+theorem signMul_comm (a b : LoopSign) :
+    signMul a b = signMul b a := by
+  cases a <;> cases b <;> rfl
+
+theorem signMul_assoc (a b c : LoopSign) :
+    signMul (signMul a b) c = signMul a (signMul b c) := by
+  cases a <;> cases b <;> cases c <;> rfl
+
+theorem loopSign_empty : loopSign [] = .positive := rfl
+
+theorem loopSign_single_negative :
+    loopSign [.negative] = .negative := rfl
+
+theorem loopSign_two_negatives :
+    loopSign [.negative, .negative] = .positive := rfl
+
+theorem loopSign_three_negatives :
+    loopSign [.negative, .negative, .negative] = .negative := rfl
+
+theorem loopSign_all_positive :
+    loopSign [.positive, .positive, .positive] = .positive := rfl
+
+theorem negativeFeedback_single_repressing :
+    IsNegativeFeedback [.positive, .negative, .positive] := rfl
+
+theorem positiveFeedback_two_repressing :
+    IsPositiveFeedback [.negative, .positive, .negative] := rfl
+
+theorem loopSign_append (l1 l2 : List LoopSign) :
+    loopSign (l1 ++ l2) = signMul (loopSign l1) (loopSign l2) := by
+  induction l1 with
+  | nil => simp [loopSign, signMul_positive_left]
+  | cons s rest ih =>
+    simp only [List.cons_append, loopSign, ih, signMul_assoc]
+
+/-! ## Problem 47: Repressilator oscillation
+
+The repressilator is a ring of three genes, where each gene
+represses the next one in the ring. Recorded in levels: the
+state is the level triple of the three genes, and one step of
+the ring rotates the levels, since each gene takes the level
+set by the gene that represses it. Applying the step three
+times returns to the starting state, so the ring has period 3
+and never settles at a step: the gene with the highest level
+cycles through the three genes in turn, one new gene per step.
+-/
+
+/-- One step of the repressilator ring: the level triple
+rotates, each gene taking the level of the gene before it in
+the ring. -/
+def repressNext (s : Nat × Nat × Nat) : Nat × Nat × Nat :=
+  (s.2.2, s.1, s.2.1)
+
+/-- The number of genes in the repressilator ring. -/
+def repressGeneCount : Nat := 3
+
+/-- The gene holding the highest level at a step of the cycle:
+the step count modulo the three genes. -/
+def repressHighGene (step : Nat) : Nat :=
+  step % repressGeneCount
+
+theorem repressGeneCount_eq : repressGeneCount = 3 := rfl
+
+theorem repressNext_apply (a b c : Nat) :
+    repressNext (a, b, c) = (c, a, b) := rfl
+
+theorem repressNext_example :
+    repressNext (3, 0, 0) = (0, 3, 0) := rfl
+
+theorem repressNext_thrice (s : Nat × Nat × Nat) :
+    repressNext (repressNext (repressNext s)) = s := by
+  obtain ⟨a, b, c⟩ := s
+  rfl
+
+theorem repressHighGene_zero : repressHighGene 0 = 0 := rfl
+
+theorem repressHighGene_one : repressHighGene 1 = 1 := rfl
+
+theorem repressHighGene_two : repressHighGene 2 = 2 := rfl
+
+theorem repressHighGene_period (step : Nat) :
+    repressHighGene (step + 3) = repressHighGene step := by
+  simp only [repressHighGene, repressGeneCount]
+  omega
+
+theorem repressHighGene_changes (step : Nat) :
+    repressHighGene (step + 1) ≠ repressHighGene step := by
+  simp only [repressHighGene, repressGeneCount]
+  omega
+
+theorem repressHighGene_three_distinct (step : Nat) :
+    repressHighGene step ≠ repressHighGene (step + 1) ∧
+    repressHighGene (step + 1) ≠ repressHighGene (step + 2) ∧
+    repressHighGene step ≠ repressHighGene (step + 2) := by
+  simp only [repressHighGene, repressGeneCount]
+  omega
+
+theorem repressHighGene_lt_three (step : Nat) :
+    repressHighGene step < 3 := by
+  simp only [repressHighGene, repressGeneCount]
+  omega
+
+/-! ## Problem 48: Metabolic rate scaling
+
+Kleiber's law says the metabolic rate of an animal grows with
+its body mass to the three quarters power: rate is proportional
+to mass raised to 3/4. Recorded without fractions on a scale
+set by a whole number `k`: a mass of `k ^ 4` mass units pairs
+with a rate of `k ^ 3` rate units, and the pairing states the
+law exactly, since the rate to the fourth power equals the mass
+to the third power for every `k`. So doubling `k` multiplies
+the mass by 16 and the rate by 8: the rate grows, but more
+slowly than the mass.
+-/
+
+/-- The body mass on the Kleiber scale set by `k`: `k ^ 4`
+mass units. -/
+def kleiberMass (k : Nat) : Nat :=
+  k ^ 4
+
+/-- The metabolic rate on the Kleiber scale set by `k`:
+`k ^ 3` rate units. -/
+def kleiberRate (k : Nat) : Nat :=
+  k ^ 3
+
+theorem kleiberRate_zero : kleiberRate 0 = 0 := rfl
+
+theorem kleiberMass_zero : kleiberMass 0 = 0 := rfl
+
+theorem kleiberRate_one : kleiberRate 1 = 1 := rfl
+
+theorem kleiberMass_one : kleiberMass 1 = 1 := rfl
+
+theorem kleiber_example_two :
+    kleiberRate 2 = 8 ∧ kleiberMass 2 = 16 := by
+  decide
+
+theorem kleiber_example_three :
+    kleiberRate 3 = 27 ∧ kleiberMass 3 = 81 := by
+  decide
+
+theorem kleiber_law (k : Nat) :
+    kleiberRate k ^ 4 = kleiberMass k ^ 3 := by
+  simp only [kleiberRate, kleiberMass, ← Nat.pow_mul]
+
+theorem kleiberRate_mono {a b : Nat} (h : a ≤ b) :
+    kleiberRate a ≤ kleiberRate b :=
+  Nat.pow_le_pow_left h 3
+
+theorem kleiberMass_mono {a b : Nat} (h : a ≤ b) :
+    kleiberMass a ≤ kleiberMass b :=
+  Nat.pow_le_pow_left h 4
+
+theorem kleiberRate_le_mass (k : Nat) (hk : 1 ≤ k) :
+    kleiberRate k ≤ kleiberMass k := by
+  simp only [kleiberRate, kleiberMass]
+  exact Nat.pow_le_pow_right hk (by decide)
+
+theorem kleiberRate_double (k : Nat) :
+    kleiberRate (2 * k) = 8 * kleiberRate k := by
+  show (2 * k) ^ 3 = 8 * k ^ 3
+  rw [Nat.mul_pow]
+
+theorem kleiberMass_double (k : Nat) :
+    kleiberMass (2 * k) = 16 * kleiberMass k := by
+  show (2 * k) ^ 4 = 16 * k ^ 4
+  rw [Nat.mul_pow]
+
+/-! ## Problem 49: Development pattern gradient
+
+A morphogen spreads from a source in a developing tissue and
+sets cell fates by its local concentration, which falls with
+distance from the source. Recorded in whole units: at distance
+`dist` from the source the concentration is the source level
+minus `slope` units per step of distance, never below zero. So
+the concentration at the source is the full source level, it
+falls by exactly `slope` per step while it stays in range, it
+never rises as distance grows, and past the end of the range it
+is zero, so distant cells see no morphogen at all.
+-/
+
+/-- The morphogen concentration at distance `dist` from a
+source of level `source`, falling by `slope` per step and
+never below zero. -/
+def morphogenConc (source slope dist : Nat) : Nat :=
+  source - slope * dist
+
+/-- The range of the gradient: the distance at which the
+concentration reaches zero, the source level divided by the
+slope. -/
+def morphogenRange (source slope : Nat) : Nat :=
+  source / slope
+
+theorem morphogenConc_at_source (source slope : Nat) :
+    morphogenConc source slope 0 = source := by
+  simp [morphogenConc]
+
+theorem morphogenConc_example :
+    morphogenConc 100 10 3 = 70 := rfl
+
+theorem morphogenConc_le_source (source slope dist : Nat) :
+    morphogenConc source slope dist ≤ source :=
+  Nat.sub_le source (slope * dist)
+
+theorem morphogenConc_mono_dist (source slope : Nat)
+    {a b : Nat} (h : a ≤ b) :
+    morphogenConc source slope b ≤
+      morphogenConc source slope a :=
+  Nat.sub_le_sub_left (Nat.mul_le_mul_left slope h) source
+
+theorem morphogenConc_step (source slope dist : Nat)
+    (_h : slope * (dist + 1) ≤ source) :
+    morphogenConc source slope (dist + 1) =
+      morphogenConc source slope dist - slope := by
+  simp only [morphogenConc, Nat.mul_succ]
+  omega
+
+theorem morphogenConc_zero_beyond (source slope dist : Nat)
+    (h : source ≤ slope * dist) :
+    morphogenConc source slope dist = 0 := by
+  simp only [morphogenConc]
+  omega
+
+theorem morphogenConc_at_range_end :
+    morphogenConc 100 10 10 = 0 := rfl
+
+theorem morphogenConc_near_range_end :
+    morphogenConc 100 10 9 = 10 := rfl
+
+theorem morphogenRange_example :
+    morphogenRange 100 10 = 10 := rfl
+
+theorem morphogenConc_add_dist (source slope a b : Nat) :
+    morphogenConc source slope (a + b) =
+      morphogenConc (morphogenConc source slope a) slope b := by
+  simp only [morphogenConc, Nat.mul_add]
+  omega
+
 end Biology.Core
