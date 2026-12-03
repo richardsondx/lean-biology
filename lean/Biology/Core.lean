@@ -2645,4 +2645,113 @@ theorem morphogenConc_add_dist (source slope a b : Nat) :
   simp only [morphogenConc, Nat.mul_add]
   omega
 
+/-! ## Problem 50: Cell differentiation tree
+
+A cell differentiation tree records how cell types arise from a
+stem cell by successive differentiation steps. Here the tree is
+a rooted binary tree whose nodes carry a cell type code: a leaf
+is a terminal, fully differentiated cell type with no recorded
+children, and a branch node is an intermediate type with a left
+and a right descendant subtree. The depth of the tree is the
+longest chain of differentiation steps from the root to a leaf,
+the leaf count is the number of terminal cell types, and the
+node count is the total number of cell types in the tree. Every
+tree has at least one terminal type, and the terminal types
+never outnumber all the types in the tree.
+-/
+
+inductive DiffTree where
+  | leaf (kind : Nat)
+  | branch (kind : Nat) (left right : DiffTree)
+  deriving DecidableEq, Repr
+
+/-- The cell type code at the root of a differentiation tree. -/
+def diffRootKind : DiffTree → Nat
+  | .leaf k => k
+  | .branch k _ _ => k
+
+/-- The depth of a differentiation tree: the longest number of
+differentiation steps from the root to a terminal type. -/
+def diffDepth : DiffTree → Nat
+  | .leaf _ => 0
+  | .branch _ l r => 1 + Nat.max (diffDepth l) (diffDepth r)
+
+/-- The number of terminal cell types in a differentiation tree. -/
+def diffLeafCount : DiffTree → Nat
+  | .leaf _ => 1
+  | .branch _ l r => diffLeafCount l + diffLeafCount r
+
+/-- The total number of cell types in a differentiation tree. -/
+def diffNodeCount : DiffTree → Nat
+  | .leaf _ => 1
+  | .branch _ l r => 1 + diffNodeCount l + diffNodeCount r
+
+/-- A recorded example: a stem type branching to one terminal
+type and to an intermediate type that branches to two more
+terminal types. -/
+def diffExample : DiffTree :=
+  .branch 0 (.leaf 1) (.branch 0 (.leaf 2) (.leaf 3))
+
+theorem diffRootKind_leaf (k : Nat) :
+    diffRootKind (.leaf k) = k := rfl
+
+theorem diffRootKind_branch (k : Nat) (l r : DiffTree) :
+    diffRootKind (.branch k l r) = k := rfl
+
+theorem diffDepth_leaf (k : Nat) :
+    diffDepth (.leaf k) = 0 := rfl
+
+theorem diffLeafCount_leaf (k : Nat) :
+    diffLeafCount (.leaf k) = 1 := rfl
+
+theorem diffLeafCount_branch (k : Nat) (l r : DiffTree) :
+    diffLeafCount (.branch k l r) =
+      diffLeafCount l + diffLeafCount r := rfl
+
+theorem diffNodeCount_leaf (k : Nat) :
+    diffNodeCount (.leaf k) = 1 := rfl
+
+theorem diffLeafCount_example :
+    diffLeafCount diffExample = 3 := rfl
+
+theorem diffDepth_example :
+    diffDepth diffExample = 2 := rfl
+
+theorem diffNodeCount_example :
+    diffNodeCount diffExample = 5 := rfl
+
+theorem diffLeafCount_pos (t : DiffTree) :
+    0 < diffLeafCount t := by
+  induction t with
+  | leaf k => rw [diffLeafCount_leaf k]; exact Nat.zero_lt_one
+  | branch _ _ _ ihl _ =>
+    simp only [diffLeafCount]
+    omega
+
+theorem diffLeafCount_le_nodeCount (t : DiffTree) :
+    diffLeafCount t ≤ diffNodeCount t := by
+  induction t with
+  | leaf _ => exact Nat.le_refl 1
+  | branch _ _ _ ihl ihr =>
+    simp only [diffLeafCount, diffNodeCount]
+    omega
+
+theorem diffDepth_branch_ge_left (k : Nat) (l r : DiffTree) :
+    diffDepth l ≤ diffDepth (.branch k l r) := by
+  by_cases h : diffDepth l ≤ diffDepth r
+  · simp only [diffDepth, Nat.max_eq_right h]
+    omega
+  · have h' : diffDepth r ≤ diffDepth l := by omega
+    simp only [diffDepth, Nat.max_eq_left h']
+    omega
+
+theorem diffDepth_branch_ge_right (k : Nat) (l r : DiffTree) :
+    diffDepth r ≤ diffDepth (.branch k l r) := by
+  by_cases h : diffDepth l ≤ diffDepth r
+  · simp only [diffDepth, Nat.max_eq_right h]
+    omega
+  · have h' : diffDepth r ≤ diffDepth l := by omega
+    simp only [diffDepth, Nat.max_eq_left h']
+    omega
+
 end Biology.Core

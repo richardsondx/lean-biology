@@ -3,7 +3,7 @@
 Date: 2 Dec 2026.
 Repo: richardsondx/lean-biology.
 Bench: 50 problems, 7 subfields, each problem in exactly one subfield and exactly one set.
-Counts: Science in Lean covers 45. Other Lean work covers 4. Neither covers (the gap) 1. Total 50.
+Counts: Science in Lean covers 46. Other Lean work covers 4. Neither covers (the gap) 0. Total 50.
 
 ## Molecules of life (7)
 
@@ -88,7 +88,7 @@ Counts: Science in Lean covers 45. Other Lean work covers 4. Neither covers (the
 | 47 | Repressilator oscillation | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03-wave3, repressNext, repressGeneCount, repressHighGene, repressNext_apply, repressNext_thrice, repressHighGene_period, repressHighGene_changes, repressHighGene_three_distinct, repressHighGene_lt_three |
 | 48 | Metabolic rate scaling | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03-wave3, kleiberMass, kleiberRate, kleiber_law, kleiber_example_two, kleiber_example_three, kleiberRate_mono, kleiberMass_mono, kleiberRate_le_mass, kleiberRate_double, kleiberMass_double |
 | 49 | Development pattern gradient | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03-wave3, morphogenConc, morphogenRange, morphogenConc_at_source, morphogenConc_example, morphogenConc_le_source, morphogenConc_mono_dist, morphogenConc_step, morphogenConc_zero_beyond, morphogenConc_add_dist |
-| 50 | Cell differentiation tree | Neither covers (the gap) | No Lean library start found for this problem in the searches of 2 Dec 2026. |
+| 50 | Cell differentiation tree | Science in Lean covers | richardsondx/lean-biology, Core.lean file on branch steward/coverage-2026-12-03-wave5, DiffTree, diffRootKind, diffDepth, diffLeafCount, diffNodeCount, diffExample, diffRootKind_leaf, diffRootKind_branch, diffDepth_leaf, diffLeafCount_leaf, diffLeafCount_branch, diffNodeCount_leaf, diffLeafCount_example, diffDepth_example, diffNodeCount_example, diffLeafCount_pos, diffLeafCount_le_nodeCount, diffDepth_branch_ge_left, diffDepth_branch_ge_right |
 
 ## Counting rule
 
