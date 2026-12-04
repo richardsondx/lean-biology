@@ -4,13 +4,13 @@
 [![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](https://github.com/leanprover/lean4/releases/tag/v4.36.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Biology in Lean: checked definitions for sequences, the genetic code, inheritance, and evolution.
+Biology in Lean: definitions for sequences, the genetic code, inheritance, and evolution, stated in Lean, with Lean-checked proofs about them.
 
 ## Where it sits
 
 | **UPSTREAM** · [Mathlib](https://github.com/leanprover-community/mathlib4) ↑ |
 | --- |
-| Mathlib gives the base: probability, combinatorics, and algebra. This library builds on that base. |
+| Mathlib is the community mathematics library for Lean: probability, combinatorics, and algebra. This library does not import Mathlib yet. It uses Lean core only. |
 | **THIS PROGRAM** · [Science in Lean](https://github.com/richardsondx/science-in-lean) |
 | This library is one of the nine libraries of Science in Lean. The floor of biology comes first. |
 | **ADJACENT** · [Physics in Lean](https://github.com/richardsondx/physics-in-lean) → · [Physlib](https://github.com/leanprover-community/physlib) → · [CSLib](https://github.com/leanprover/cslib) → · [lean-ecology](https://github.com/richardsondx/lean-ecology) → · [lean-medicine](https://github.com/richardsondx/lean-medicine) → |
@@ -18,11 +18,11 @@ Biology in Lean: checked definitions for sequences, the genetic code, inheritanc
 
 ## Coverage
 
-Biology in Lean libraries: 1. This repo is the first library for this field in this program.
+Libraries in this program for this field: 1. This repo is this program's library for the field. Earlier Lean work on parts of this field exists. This README names it in the Coverage section.
 
 The chart sorts the 50 bench problems for biology, in 7 subfields. Each problem sits in exactly one set.
 
-- Biology in Lean covers: 46 problems.
+- Biology in Lean covers 46 of the 50 problems on this program's own biology bench. Covers means the repo states the bench task, or a recorded form of that task's class, and proves it. The full rule is in the Coverage section of this README.
 - Other Lean work covers: 4 problems.
 - Neither covers (the gap): 0 problems.
 
@@ -33,12 +33,12 @@ Who the other work is: Jones and Josephson, Reasoning about the Genetic Code in 
 Rule: ours means a landed library in this repo states the bench task or a recorded form of that task's class. The bench is ours: no external bench exists for this field. Full list: docs/coverage-map.md. Each problem in docs/coverage-map.md names its source.
 ## Part of Science in Lean
 
-This project is part of [Science in Lean](https://github.com/richardsondx/science-in-lean). Science in Lean builds the Lean libraries that the sciences need. Lean checks every definition in the program.
+This project is part of [Science in Lean](https://github.com/richardsondx/science-in-lean). Science in Lean builds early Lean libraries for nine science fields. Lean type-checks every definition, and Lean checks every proof.
 
 ## Phases
 
 - Floor: the first definitions, so a claim in this field can be stated in Lean.
-- Core: the main textbook results for each part of the coverage tree.
+- Core: bench problem proofs for each part of the coverage tree. Textbook theorems in general form are a later layer, in progress under Steward.
 - Advanced: research level results, with no fixed end date.
 
 The full phase list sits in [COVERAGE.md](COVERAGE.md).
